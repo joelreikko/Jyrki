@@ -22,7 +22,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--room)}
-body{margin:0;background:var(--room);color:#fff;font:400 17px/1.45 var(--sans)}
+body{margin:0;background:var(--room) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22620%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg fill=%22%231010b2%22%3E%3Cpath d=%22M0 150a92 92 0 0 1 92 92H0z%22/%3E%3Cpath d=%22M480 330v150a75 75 0 0 1 0-150z%22/%3E%3Cpath d=%22M190 392l62 104H128z%22/%3E%3Cpath d=%22M300 100h86v86h-86z%22/%3E%3C/g%3E%3Cg stroke=%22%232c37f5%22 stroke-width=%2213%22%3E%3Cpath d=%22M118 176l24 26 24-26 24 26 24-26 24 26 24-26%22/%3E%3Cpath d=%22M20 556c20-30 38-30 58 0s38 30 58 0 38-30 58 0 38 30 58 0%22/%3E%3Cpath d=%22M448 214c-26 14-26 28 0 42s26 28 0 42%22/%3E%3C/g%3E%3Cg fill=%22%232c37f5%22%3E%3Ccircle cx=%22340%22 cy=%22406%22 r=%224.500%22/%3E%3Ccircle cx=%22360%22 cy=%22406%22 r=%224.500%22/%3E%3Ccircle cx=%22380%22 cy=%22406%22 r=%224.500%22/%3E%3Ccircle cx=%22400%22 cy=%22406%22 r=%224.500%22/%3E%3Ccircle cx=%22340%22 cy=%22426%22 r=%224.500%22/%3E%3Ccircle cx=%22360%22 cy=%22426%22 r=%224.500%22/%3E%3Ccircle cx=%22380%22 cy=%22426%22 r=%224.500%22/%3E%3Ccircle cx=%22400%22 cy=%22426%22 r=%224.500%22/%3E%3Ccircle cx=%22340%22 cy=%22446%22 r=%224.500%22/%3E%3Ccircle cx=%22360%22 cy=%22446%22 r=%224.500%22/%3E%3Ccircle cx=%22380%22 cy=%22446%22 r=%224.500%22/%3E%3Ccircle cx=%22400%22 cy=%22446%22 r=%224.500%22/%3E%3C/g%3E%3Cg stroke-width=%226%22%3E%3Cpath stroke=%22%23fdcb2f%22 d=%22M58 22l11 12 11-12 11 12 11-12%22/%3E%3Cpath stroke=%22%23ff6fae%22 d=%22M394 26c12-10 20 10 32 0%22/%3E%3Cpath stroke=%22%23fdcb2f%22 d=%22M330 260l13 20 13-20z%22/%3E%3Cpath stroke=%22%23e87722%22 d=%22M34 300c14-14 24-14 24 0s10 14 24 0%22/%3E%3Cpath stroke=%22%231fb5c9%22 d=%22M414 540h26M427 527v26%22/%3E%3Cpath stroke=%22%23ff6fae%22 d=%22M210 300a11 11 0 1 0 .1 0z%22/%3E%3Cpath stroke=%22%23fdcb2f%22 d=%22M280 596l24-10%22/%3E%3Cpath stroke=%22%231fb5c9%22 d=%22M22 98l20 12%22/%3E%3C/g%3E%3Cpath fill=%22%23e87722%22 d=%22M418 52l20 8-16 14z%22/%3E%3Cpath fill=%22%231fb5c9%22 d=%22M62 60h16v16H62z%22/%3E%3Cpath fill=%22%23fdcb2f%22 d=%22M452 116l-20 26h12l-8 22 24-30h-13z%22/%3E%3Cpath fill=%22%23ff6fae%22 d=%22M44 432l20 6-14 15z%22/%3E%3Cpath fill=%22%231fb5c9%22 d=%22M284 344a11 11 0 0 1 22 0z%22/%3E%3C/svg%3E") top center;color:#fff;font:400 17px/1.45 var(--sans)}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
 a{color:inherit;text-underline-offset:3px}
@@ -59,7 +59,7 @@ h1 i{display:inline-flex;gap:2px;margin-left:-2px}h1 i::before,h1 i::after{conte
 /* Nauhuri: ikkunassa pyörivä kasetti ja sen alla kasettisoittimen näppäimet */
 #ala{background:var(--shell);border-radius:0 0 22px 22px;padding:9px 13px 17px;box-shadow:inset 0 -5px 0 #121318,inset 2px 0 0 #3d3e47,inset -2px 0 0 #1b1c21,0 15px 0 -5px var(--deep)}
 #pesa{background:#060608;border-radius:9px;padding:5px;overflow:hidden;box-shadow:0 1px 0 #4b4c56}
-#kasetti{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px;align-items:center;height:92px;padding:0 6px;border-radius:5px;background:linear-gradient(#34343b,#18181d 14% 88%,#0a0a0c);box-shadow:inset 0 0 0 1px #3c3c45}
+#kasetti{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px;align-items:center;height:78px;padding:0 6px;border-radius:5px;background:linear-gradient(#34343b,#18181d 14% 88%,#0a0a0c);box-shadow:inset 0 0 0 1px #3c3c45}
 .kela{display:block;width:46px;height:46px}
 .kela g{transform-box:view-box;transform-origin:50% 50%}
 .napa{animation:pyori 2.4s linear infinite paused}.pyorii .napa{animation-play-state:running}@keyframes pyori{to{transform:rotate(1turn)}}
@@ -67,15 +67,19 @@ h1 i{display:inline-flex;gap:2px;margin-left:-2px}h1 i::before,h1 i::after{conte
 #nimi{font-size:20px;line-height:24px;height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lvuosi{font-size:22px;line-height:24px}
 #aihe{grid-column:1/-1;font-size:14px;line-height:17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#tieto{grid-column:1/-1;font:400 13px/17px var(--sans);color:#4a4a72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tieto a{color:var(--ink)}
-#nappaimet{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:9px;padding:0 0 6px}
+#mittari{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;height:29px;padding:4px 2px 0;font-size:13px;color:#d9dae4}
+#tieto{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tieto a{color:#fff}
+#laskuri{display:flex;height:21px;padding:1px;border-radius:3px;background:#000;box-shadow:inset 0 0 0 1px #000,0 1px 0 #55566180;overflow:hidden}
+#laskuri span{width:12px;height:19px;overflow:hidden;border-right:1px solid #000;background:linear-gradient(#000,#3a3a42 45%,#3a3a42 55%,#000)}#laskuri span:last-child{border:0;background:linear-gradient(#9a9aa4,#fff 45%,#fff 55%,#9a9aa4);color:#000}
+#laskuri i{display:block;font:700 14px/19px var(--sans);font-variant-numeric:tabular-nums;text-align:center;color:#fff;white-space:pre;translate:0 calc(var(--n,0)*-19px);transition:translate .9s cubic-bezier(.3,.1,.2,1)}#laskuri span:last-child i{color:#0b0b0b}
+#nappaimet{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;padding:0 0 6px}
 #nappaimet button{height:52px;border-radius:3px 3px 7px 7px;background:linear-gradient(#f1f1f4,#c9cad3 70%,#b5b6c1);color:#16161c;font:600 13px/1 var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 1px 0 #fff,0 6px 0 #6b6c78,0 8px 0 #0c0d11;transition:translate .07s,box-shadow .07s}
 #nappaimet svg{width:24px;height:18px;fill:currentColor}
 #nappaimet #toista{background:linear-gradient(#ffdc66,var(--sun) 70%,#eab51a);box-shadow:inset 0 1px 0 #fff0b8,0 6px 0 #8a6500,0 8px 0 #0c0d11}
 @media(hover:hover){#nappaimet button:hover{filter:brightness(1.07)}}
 #nappaimet button:active,.pyorii #nappaimet #toista,#nappaimet [aria-expanded=true]{translate:0 5px;box-shadow:inset 0 2px 3px #0005,0 1px 0 #6b6c78,0 3px 0 #0c0d11}
 #viesti{padding:20px 4px 0;min-height:23px}#viesti:has(>:not([hidden])){padding-top:24px}
-#vihje{color:var(--sun);font-weight:600;padding-bottom:8px}
+#vihje{color:var(--sun);font-weight:600;padding:4px 8px 6px;margin-bottom:8px;background:var(--room);border-radius:6px}
 #aani{width:100%;height:50px;border-radius:8px;background:var(--sun);color:#0b0b0b;font-weight:700;font-size:19px;margin-bottom:12px}
 
 @media(max-width:345px){#nappaimet button{font-size:11px}#nappaimet{gap:3px}#kasetti{grid-template-columns:38px minmax(0,1fr) 38px;padding:0 4px;gap:4px}.kela{width:38px;height:38px}}
@@ -89,10 +93,11 @@ h1 i{display:inline-flex;gap:2px;margin-left:-2px}h1 i::before,h1 i::after{conte
 .nauha span{font-size:15px;color:#d5d5e2;font-variant-numeric:tabular-nums}
 @media(hover:hover){.nauha:hover{translate:6px 0}}.nauha:active{translate:10px 0}
 .nauha.sisalla{height:0;margin-bottom:-3px;visibility:hidden;overflow:hidden}
+.nauha[data-y=top] i{background:linear-gradient(90deg,var(--c) 9px,var(--sun) 9px)}
 .lento{position:absolute;z-index:20;margin:0!important;pointer-events:none;transform-origin:0 0}
 
 .vuodet{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-footer{padding:12px 6px 0;text-align:center;font-size:15px;color:#d2d4ff}footer button{text-decoration:underline;text-underline-offset:3px;color:#fff;padding:6px 4px}
+footer{margin:12px auto 0;padding:0 12px;width:fit-content;border-radius:8px;background:var(--room);font-size:15px;color:#e4e5ff}footer button{text-decoration:underline;text-underline-offset:3px;color:#fff;padding:6px 4px}
 
 /* Ohjelmaopas: teksti-tv */
 #opas{background:#000;font:400 22px/1.1 var(--osd);margin-top:14px;padding:0 12px 20px;border-radius:10px}
@@ -122,24 +127,25 @@ footer{padding:12px 6px 0;text-align:center;font-size:15px;color:#d2d4ff}footer 
 dialog{width:min(620px,100vw - 24px);max-height:92dvh;overflow:auto;border:0;border-radius:12px;background:#fff;color:#15154f;padding:22px 22px 26px;color-scheme:light;overscroll-behavior:contain}
 dialog::backdrop{background:#000b}dialog h2{font-size:26px;line-height:1.15;margin-bottom:12px}dialog p{margin-bottom:12px}
 dialog summary{font-weight:700;cursor:pointer;padding:10px 0}dialog li{padding:5px 0;overflow-wrap:break-word}
-dialog form{margin-top:16px}dialog form button{height:48px;padding:0 22px;border-radius:8px;background:var(--sun);color:#0b0b0b;font-weight:700}
+dialog label{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-weight:600}dialog [type=checkbox]{width:22px;height:22px;accent-color:#1717d6;margin:0}
+dialog form{margin-top:10px}dialog form button{height:48px;padding:0 22px;border-radius:8px;background:var(--sun);color:#0b0b0b;font-weight:700}
 
 /* Puhelin pystyssä: kuva pysyy näkyvissä, kun opasta selaa */
 .auki h1{position:relative;z-index:6}.auki #pino{display:none}.auki #yla{position:sticky;top:0;z-index:5;box-shadow:inset 0 2px 0 #6c6d78,inset 2px 0 0 #3d3e47,inset -2px 0 0 #1b1c21,0 0 0 26px var(--room);clip-path:inset(-26px -26px 0 -26px)}
 .auki #opas .vuodet{top:var(--yla,300px)}
 @media(min-width:720px) and (max-width:999px) and (orientation:portrait){#nauhat{grid-template-columns:1fr 1fr;column-gap:14px}.nauha.sisalla{display:none}}
 @media(min-width:1000px) and (min-height:501px){
-  :root{--tv:max(440px,min(100vw - 470px,calc((100dvh - 400px)*1.3333 + 44px),900px))}
+  :root{--tv:max(440px,min(100vw - 470px,calc((100dvh - 418px)*1.3333 + 44px),900px))}
   h1{font-size:64px;gap:16px}h1 img{width:112px}h1 i::before,h1 i::after{width:19px;height:30px}
   main{display:grid;width:auto;justify-content:center;grid-template-columns:var(--tv) 400px;column-gap:32px;grid-template-rows:auto auto 1fr}
-  h1{grid-column:1}#setti{display:block;grid-column:1;grid-row:2;position:sticky;top:8px;align-self:start}footer{grid-column:1;grid-row:3}
-  .auki #yla{position:static;clip-path:none}
+  h1{grid-column:1;width:fit-content;justify-self:center;padding:0 16px 6px;background:var(--room);border-radius:20px}#pino h2{width:fit-content;padding:2px 10px;margin:0 0 10px -10px;background:var(--room);border-radius:8px}#setti{display:block;grid-column:1;grid-row:2;position:sticky;top:8px;align-self:start}footer{grid-column:1;grid-row:3}
+  .auki #yla{position:static;clip-path:none;box-shadow:inset 0 2px 0 #6c6d78,inset 2px 0 0 #3d3e47,inset -2px 0 0 #1b1c21}
   #pino{grid-column:2;grid-row:2/span 2;align-self:start;padding-top:4px}.nauha{height:52px}.nauha i{height:36px;line-height:36px;font-size:20px}
-  #kasetti{grid-template-columns:64px minmax(0,1fr) 64px;gap:12px;height:104px;padding:0 14px}.kela{width:64px;height:64px}
-  #nimi{font-size:25px;line-height:29px;height:29px}#lvuosi{font-size:27px;line-height:29px}#aihe{font-size:16px;line-height:19px}#tieto{font-size:14px}
+  #kasetti{grid-template-columns:64px minmax(0,1fr) 64px;gap:12px;height:88px;padding:0 14px}.kela{width:64px;height:64px}
+  #nimi{font-size:25px;line-height:29px;height:29px}#lvuosi{font-size:27px;line-height:29px}#aihe{font-size:16px;line-height:19px}#mittari{font-size:14px}
   #nappaimet{max-width:560px;margin-inline:auto}#viesti{min-height:0;padding-top:20px}
   #opas{grid-column:2;grid-row:1/span 3;margin:8px 0 0;height:calc(100dvh - 24px);position:sticky;top:8px;overflow-y:auto}.auki #opas .vuodet{top:0}
-  #rivit a{scroll-margin-top:70px}footer{padding-top:4px}
+  #rivit a{scroll-margin-top:70px}
 }
 @media(orientation:landscape) and (max-height:500px){
   main{width:auto;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));--tv:calc((100dvh - 62px)*1.3333);display:grid;grid-template-columns:calc(var(--tv) + 44px) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:14px}
@@ -180,8 +186,9 @@ dialog form{margin-top:16px}dialog form button{height:48px;padding:0 22px;border
 
 <section id="ala" aria-label="Nauhuri">
   <div id="pesa"><div id="kasetti"><svg class="kela" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#050507"/><circle class="kerros" cx="24" cy="24" r="22" fill="#3a2b25"/><g class="vauhti"><g class="napa"><circle cx="24" cy="24" r="12" fill="#ececf1"/><path stroke="#16161c" stroke-width="3.4" d="M24 12v5.5M34.4 18l-4.8 2.8M34.4 30l-4.8-2.8M24 36v-5.5M13.6 30l4.8-2.8M13.6 18l4.8 2.8"/><circle cx="24" cy="24" r="4.6" fill="#050507"/></g></g></svg>
-    <div id="lappu" aria-live="polite"><p id="nimi"></p><b id="lvuosi" style="font-weight:400" aria-hidden="true"></b><p id="aihe"></p><p id="tieto"></p></div>
+    <div id="lappu" aria-live="polite"><p id="nimi"></p><b id="lvuosi" style="font-weight:400" aria-hidden="true"></b><p id="aihe"></p></div>
     <svg class="kela" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#050507"/><circle class="kerros" cx="24" cy="24" r="15" fill="#3a2b25"/><g class="vauhti"><g class="napa"><circle cx="24" cy="24" r="12" fill="#ececf1"/><path stroke="#16161c" stroke-width="3.4" d="M24 12v5.5M34.4 18l-4.8 2.8M34.4 30l-4.8-2.8M24 36v-5.5M13.6 30l4.8-2.8M13.6 18l4.8 2.8"/><circle cx="24" cy="24" r="4.6" fill="#050507"/></g></g></svg></div></div>
+  <div id="mittari"><p id="tieto"></p><span aria-hidden="true">katselut</span><div id="laskuri" role="img"></div></div>
   <div id="nappaimet">
     <button id="edel"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M12 1v16L1 9zM23 1v16L12 9z"/></svg>Edellinen</button>
     <button id="toista" aria-pressed="false"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M5 0v18l15-9z"/></svg>Toista</button>
@@ -210,6 +217,7 @@ dialog form{margin-top:16px}dialog form button{height:48px;padding:0 22px;border
 <dialog id="tietoa" aria-labelledby="th"><h2 id="th">Tietoa sivusta</h2>
   <p>JYRKI rewind on epävirallinen fanisivu. Sillä ei ole yhteyttä MTV:hen, Funny-Filmsiin tai klippien lataajiin. Jyrkin logon ja ohjelman oikeudet kuuluvat niiden omistajille.</p>
   <p>Videot toistuvat YouTubesta lataajien omilta kanavilta. Mukana on <span id="cov"></span>.</p>
+  <p>Laskuri näyttää klipin katselukerrat YouTubessa. Luvut on haettu 22.12.2026, eivätkä ne päivity itsestään.</p>
   <p>Päivät ja vuodet ovat klippien lataajien ilmoittamia. Jos vuosi on päätelty esimerkiksi haastattelussa esitellystä albumista, edessä lukee ”noin”. Päiväämättömät klipit löytyvät omalta nauhaltaan.</p>
   <details><summary>Lähteet</summary><ul>
   <li><a href="https://fi.wikipedia.org/wiki/Jyrki_(televisio-ohjelma)">Wikipedia: Jyrki (televisio-ohjelma)</a></li>
@@ -221,6 +229,7 @@ dialog form{margin-top:16px}dialog form button{height:48px;padding:0 22px;border
   <li><a href="https://www.imdb.com/title/tt0835042/">IMDb: Jyrki Video Awards 97</a></li>
   <li><a href="http://tuukkatemonen.com/filmografia/">Tuukka Temosen filmografia</a></li>
   <li id="chans"></li></ul></details>
+  <p><label><input type="checkbox" id="aanet" checked> Nauhurin äänet</label></p>
   <form method="dialog"><button>Sulje</button></form>
 </dialog>
 
@@ -733,6 +742,7 @@ h:"The Rasmus, Teja Kotilainen, Aki Sirkesalo, Apulanta, Tommi Liimatta, Amorphi
 h:"HIM, CMX, The Crash, Don Huonot, Apulanta, Absoluuttinen Nollapiste, Children of Bodom, YUP, Suburban Tribe, Apocalyptica, Egotrippi, Jonna Tervomaa, 22-Pistepirkko, Kotiteollisuus, Nightwish ja Zen Café"}];
 
 const TAPES=[
+["top","TOP 20 Katsotuimmat!!","#ff4b3e",""],
 [1995,"Jyrki -95 EKA LÄHETYS!","#ff4b3e","Ensimmäinen lähetys tuli 1. syyskuuta 1995 Helsingin Lasipalatsista, ja ohjelman ensimmäiset sanat sanoi Katja Ståhl. Muut ensimmäiset juontajat olivat Mikko Silvennoinen, Minna O ja Sami Juola. Ensimmäinen musiikkivideo oli Veikko Lavin Löysin rantein. Green Dayta oli haastateltu jo edellisenä päivänä."],
 [1996,"Jyrki 96 HIM + Andy McCoy","#1fa7ff","HIM esitteli itsensä katsojille marraskuussa ja soitti Wicked Gamen studiossa 10. joulukuuta. Andy McCoy istui haastattelussa ja soitti Wild Horsesin, Michael Monroe teki ensivierailunsa 24. toukokuuta. Vieraina nähtiin myös Bon Jovi, Iggy Pop ja Metallica. Kesällä lähetettiin Vaasan Rantarockista."],
 [1997,"Jyrki 97 ÄLÄ POISTA!","#ffb000","Ohjelma muutti Lasipalatsin remontin ajaksi Kalevankadulle. Jyrki Video Awards jaettiin ensimmäisen kerran 4. huhtikuuta Vanhalla ylioppilastalolla. Waltari ja Yö soittivat omat Intimate & Interactive -erikoislähetyksensä."],
@@ -743,6 +753,9 @@ const TAPES=[
 ["?","??? ei päiväystä","#9a9aa8","Näistä klipeistä ei löytynyt lähetysvuotta. Mukana on Ville Valo vastaamassa katsojien puheluihin, Michael Monroen livekeikka, Kent, Boyzone ja nippu alkuperäisiä mainoskatkoja."],
 ["kaikki","Koko laatikollinen","#fff","Alla näkyy, ketkä esiintyvät arkistossa useimmin. Se kertoo myös siitä, kenen fanit ovat säästäneet nauhansa."]];
 
+/* YouTuben katselukerrat 22.12.2026 samassa järjestyksessä kuin klipit */
+const KATSELUT="85601 17997 6632 144798 10550 5097 1403 453737 555 4774 31242 1523 567 746 93 845 132580 2419 28265 32655 75444 86446 7908 13226 1713 18996 1421 23726 1174 2318 27911 636 1995 3318 2615 5665 325 444 219 664 542 234 206 292 2300 692 530 2836 337 153 2542 1100 6895 465 90929 82 1034 412 3756 1106 7559 8881 198 1969 6066 807 10022 6135 5027 4420 1769 792 1590 9066 369 20 598805 7944 30043 5401 10161 2521 4423 221 9751 24415 3598 23753 28077 373 13454 1827 271 1451 2263 133198 492 65847 194 92407 44194 2661 5704 28539 10329 137350 12372 2520 2331 15588 1481 79043 5838 48281 1144 683 1169 904 1550 2509 1231 633 502 21565 22634 35408 43396 16492 712 8180 467 11642 2010 2419 1266 6200 41800 24334 22326 9579 6403 2450 5788 2854 276450 113350 447 2423 7186 708 1669 13965 18579 1473 4217 1629 512 348 138 6827 5831 3138 605 9107 75902 647 27449 1408 8294 2518 1892 829 978 1545 387 8313 349 704 1665 701 1295 2196 56 160 775 15947 18578 4832 8354 34518 1035 3951 2976 20259 14580 6133 1975 3444 783 9682 22074 4288 1287 1031 1668 1287 215 335 5330 3198 9529 5466 5164 3211 1641 336 4211 1999 4585 2257 680 17733 457 407 5969 3302 3637 30666 577 7441 1960 469 18985 20111 2349 1075 264 594 661 1030 364 8383 9144 14367 20815 3645 1308 1237 1923 3038 2663 818 615 13631 7695 9445 1428 1575 1920 13496 4822 5701 4274 112 10982 1711 72520 3629 2390 18505 16718 39028 12720 3891 5272 1719 53287 27326 2928 1297 2079 4017 601 30810 18824 7135 6652 34172 572 3786 3027 4156 866 3288 3139 3907 70 4091 10671 250 149 3489 2668 2231 3972 14887 997 152 444 13007 340 871 370 420 5919 20968 2491 9415 2138 1135 2076 1122 579 199 696 1047 391 331 1116 275 295 377 281 627 352 4575 2546 1911 32204 20242 210041 7989 40439 1440 3491 1211 16385 965 988 2921 7948 47284 2914 625 1481 2190 9550 4725 30290 896 1216 11945 33706 9388 1881 9909 943 13549 13814 7358 2429 23394 1044 1541 4087 1075 1147 3699 2402 4248 1086 5805 1038 2368 839 15931 6205 1035 21196 14533 1491 1449 1453 5993 4113 2367 1809 1272 1016 2110 1240 28891 16533 153 5023 820 2347 228 1933 18985 33480 58733 1458 14616 11181 4027 37130 1413 2297 1191 28455 4319 8678 257388 288434 2671 383 544 174 1758 1551 2600 633 2558 393 351 926 1770 738 436 469 165 136 1391 341 893 190 2273 3987 382 336".split(" ").map(Number);
+
 /* Klippi, josta kukin vuosi alkaa */
 const START={1995:"a1qsgiuNCQk",1996:"Z-_a2mDUJQ0",1997:"fVZ7fOjdV4c",1998:"-5VlQIoU_g8",1999:"SUZq4GhQMJc",2000:"bi6_dLGLC08",2001:"QclsYXd7PMM","?":"g6osAWRQQ7o",kaikki:"a1qsgiuNCQk"};
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
@@ -752,7 +765,7 @@ const ja=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" ja "+a.at(-1);
 const secs=t=>t.split(":").reduce((n,x)=>n*60+ +x,0);
 
 const DB=RAW.trim().split("\n").map((r,i)=>{
-  const [id,y,d,k,a,t,len,src,f="",s=""]=r.split("|"),o={i,id,k,t,len,src,f,s:+s||0,art:a.split(";").map(x=>x.trim()),est:y[0]=="~"};
+  const [id,y,d,k,a,t,len,src,f="",s=""]=r.split("|"),o={i,id,k,t,len,src,f,n:KATSELUT[i]||0,s:+s||0,art:a.split(";").map(x=>x.trim()),est:y[0]=="~"};
   const p=y.replace("~","");
   o.y=p=="?"?["?"]:p.includes("-")?p.split("-").map(x=>1900+ +x):[+p];
   const [iso,txt]=d.split(":");
@@ -762,13 +775,14 @@ const DB=RAW.trim().split("\n").map((r,i)=>{
   o.name=ja(o.art);o.url=`https://www.youtube.com/watch?v=${id}${o.s?"&t="+o.s:""}`;
   o.type=[..."KIHLVPFEJM"].filter(x=>k.includes(x)).slice(0,2).map(x=>TY[x]).join(", ");
   o.hay=[o.name,t,src,o.when,o.type].join(" ").toLowerCase();return o});
+const TOP=DB.slice().sort((a,b)=>b.n-a.n).slice(0,20),luku=n=>n.toLocaleString("fi-FI"),mukana=(r,y)=>y=="kaikki"||(y=="top"?TOP.includes(r):r.y.includes(y));
 const byId=Object.fromEntries(DB.map(r=>[r.id,r]));
 const VID=VIDEOS.trim().split("\n").map(r=>{const[y,a,s,id]=r.split("|");return{y:y=="?"?"?":+y.replace("~",""),a,s,id}});
 const has=n=>r=>r.art.includes(n),kind=c=>r=>r.k.includes(c),flag=c=>r=>r.f.includes(c);
 const CH=[["Kaikki",()=>1],["Haastattelut",kind("H")],["Livet",r=>/[LI]/.test(r.k)],["Ulkomaan tähdet",flag("u")],["Pitkät",r=>secs(r.len)>=1500],["Metalli",flag("m")],["Hiphop",flag("h")],["Apulanta",has("Apulanta")],["HIM",has("HIM")],["Nylon Beat",has("Nylon Beat")],["Video Awards",kind("P")],["Festarit",kind("F")],["Juonnot",kind("J")],["Mainoskatkot",kind("M")]];
 
 
-let year=1995,chan=0,q="",list=[],cur=null,shown=40,mode="",P=null,ready=false,on=false,odota=false,fails=0,jono=[],ji=0,cued="",hiljaa=false;const bad=new Set,B=document.body;
+let year=1995,chan=0,q="",list=[],cur=null,shown=40,mode="",P=null,ready=false,on=false,odota=false,fails=0,jono=[],ji=0,suosio=false,cued="",hiljaa=false;const bad=new Set,B=document.body;
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,YS=[1995,1996,1997,1998,1999,2000,2001];
 const yy=y=>y=="?"?"??":String(y).slice(2);
@@ -785,11 +799,11 @@ function sada(t){if(!B.classList.contains("lunta")){lf=0;return}if(t-lt>45){lt=t
 function lunta(x){B.classList.toggle("lunta",x);B.classList.toggle("virittaa",x);if(x){lumi();lf||(lf=requestAnimationFrame(sada))}}
 
 /* Nauhat: kasettia painamalla se lentää nauhuriin ja toisto alkaa samasta painalluksesta */
-$("nauhat").innerHTML=TAPES.map(([y,l,c])=>{const n=y=="kaikki"?DB.length:DB.filter(r=>r.y.includes(y)).length;return`<button class="nauha" data-y="${y}" style="--c:${c}" aria-label="${E(l)}, ${n} klippiä"><i>${l}</i><span>${n}</span></button>`}).join("");
-$("nauhat").onclick=e=>{const b=e.target.closest(".nauha");if(!b)return;ele();const f=b==document.activeElement;valitse(b.dataset.y);if(f)$("toista").focus({preventScroll:true});
+$("nauhat").innerHTML=TAPES.map(([y,l,c])=>{const n=DB.filter(r=>mukana(r,y)).length;return`<button class="nauha" data-y="${y}" style="--c:${c}" aria-label="${E(l)}, ${n} klippiä"><i>${l}</i><span>${n}</span></button>`}).join("");
+$("nauhat").onclick=e=>{const b=e.target.closest(".nauha");if(!b)return;ele();const f=b==document.activeElement;valitse(b.dataset.y);aani("kasetti");if(f)$("toista").focus({preventScroll:true});
   if(!leve.matches&&$("ala").getBoundingClientRect().top<0)scrollTo({top:0,behavior:calm?"auto":"smooth"})};
 document.querySelectorAll(".vuodet").forEach(v=>v.innerHTML=YS.map(y=>`<button class="v" data-y="${y}" aria-label="Vuosi ${y}">${yy(y)}</button>`).join(""));
-document.querySelectorAll(".v").forEach(b=>b.onclick=()=>{ele();valitse(b.dataset.y,true);ylos()});
+document.querySelectorAll(".v").forEach(b=>b.onclick=()=>{ele();valitse(b.dataset.y,true);aani("kasetti");ylos()});
 function lataa(y){const k=$("kasetti"),b=document.querySelector(`.nauha[data-y="${y}"]`);if(calm||!b)return;
   const a=b.getBoundingClientRect(),w=$("pesa").getBoundingClientRect(),lento=a.height>9;
   if(lento){const c=b.cloneNode(true);c.removeAttribute("aria-label");c.setAttribute("aria-hidden",true);c.tabIndex=-1;c.classList.remove("sisalla");c.classList.add("lento");
@@ -799,33 +813,35 @@ function lataa(y){const k=$("kasetti"),b=document.querySelector(`.nauha[data-y="
   k.animate([{transform:"translateY(118%)"},{transform:"none"}],{duration:280,delay:lento?340:40,easing:"cubic-bezier(.2,.9,.3,1)",fill:"backwards"})}
 function valitse(y,guide){setYear(y,guide?chan:0);jonoksi();play(jono[0])}
 function setYear(y,c=0){y=isNaN(y)?y:+y;if(y!==year)lataa(y);year=y;q="";$("q").value="";chan=c;if(!pool().some(CH[chan][1]))chan=0;shown=40;refresh();
-  const h="#"+(year=="?"?"ei-paivaysta":year=="kaikki"?"kaikki":"vuosi-"+year);if(location.hash!=h)try{history.replaceState(null,"",h)}catch{}}
+  const h="#"+(year=="?"?"ei-paivaysta":year=="kaikki"?"kaikki":year=="top"?"katsotuimmat":"vuosi-"+year);if(location.hash!=h)try{history.replaceState(null,"",h)}catch{}}
 
 /* Jono: vuoden avausklippi ensin, loput sekaisin ja mainoskatko aina välillä. Vuoden loputtua kanava vaihtuu seuraavaan vuoteen. */
 const seka=a=>{for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
-function jonoksi(){const p=DB.filter(r=>(year=="kaikki"||r.y.includes(year))&&!bad.has(r.id)&&CH[chan][1](r)),s=year!="kaikki"&&!chan&&p.find(r=>r.id==START[year]);
+function jonoksi(){if(year=="top"){jono=TOP.filter(r=>!bad.has(r.id));if(!jono.length)jono=TOP;ji=0;return}
+  const p=DB.filter(r=>mukana(r,year)&&!bad.has(r.id)&&CH[chan][1](r)),s=year!="kaikki"&&!chan&&p.find(r=>r.id==START[year]);
   const ad=chan?[]:seka(p.filter(kind("M"))),o=seka(p.filter(r=>r!=s&&(chan||!r.k.includes("M"))));if(s)o.unshift(s);
   jono=[];o.forEach((r,i)=>{jono.push(r);if(i%5==4&&ad.length)jono.push(ad.pop())});if(!jono.length)jono=p.length?p:DB.slice();ji=0}
 function step(d){let n=ji;do n+=d;while(jono[n]&&bad.has(jono[n].id));
   if(n>=jono.length){if(YS.includes(year)&&!chan&&!q){setYear(YS[(YS.indexOf(year)+1)%7]);jonoksi();return play(jono[0])}n=0}
   if(n<0)n=0;ji=n;play(jono[ji])}
-function kelaa(d){ele();if(!calm)document.querySelectorAll(".vauhti").forEach(g=>g.animate([{transform:"none"},{transform:`rotate(${d*1080}deg)`}],{duration:800,easing:"cubic-bezier(.3,0,.2,1)"}));step(d)}
+function kelaa(d){ele();if(!calm)document.querySelectorAll(".vauhti").forEach(g=>g.animate([{transform:"none"},{transform:`rotate(${d*1080}deg)`}],{duration:800,easing:"cubic-bezier(.3,0,.2,1)"}));step(d);aani(d>0?"eteen":"taakse")}
 
 /* Haku ja lista */
-function pool(){const w=q.toLowerCase().split(/\s+/).filter(Boolean);return w.length?DB.filter(r=>w.every(x=>r.hay.includes(x))):year=="kaikki"?DB:DB.filter(r=>r.y.includes(year))}
+function pool(){const w=q.toLowerCase().split(/\s+/).filter(Boolean);return w.length?DB.filter(r=>w.every(x=>r.hay.includes(x))):DB.filter(r=>mukana(r,year))}
 function refresh(){
-  const p=pool(),so=r=>r.y[1]&&year>0?year+"-14":r.sort;list=p.filter(CH[chan][1]).sort((a,b)=>so(a)<so(b)?-1:so(a)>so(b)?1:a.i-b.i);
+  const p=pool(),so=r=>r.y[1]&&year>0?year+"-14":r.sort,suos=suosio||year=="top"&&!q;list=p.filter(CH[chan][1]).sort((a,b)=>suos?b.n-a.n:so(a)<so(b)?-1:so(a)>so(b)?1:a.i-b.i);
   document.querySelectorAll(".v").forEach(b=>b.setAttribute("aria-pressed",b.dataset.y==year&&!q));
   document.querySelectorAll("#nauhat .nauha").forEach(b=>b.classList.toggle("sisalla",b.dataset.y==year));$("kasetti").style.setProperty("--c",TAPES.find(x=>x[0]==year)[2]);
-  $("teemat").innerHTML=CH.map(([n,f],i)=>{const c=p.filter(f).length;return c||i==chan?`<button data-i="${i}" aria-pressed="${i==chan}">${n} ${c}</button>`:""}).join("");
-  $("ot").textContent=q?"Haku":year=="?"?"Vuosi ei tiedossa":year=="kaikki"?"1995–2001":year;
+  $("teemat").innerHTML=(year=="top"&&!q?"":`<button id="suosio" aria-pressed="${suos}">Katsotuimmat ensin</button>`)+CH.map(([n,f],i)=>{const c=p.filter(f).length;return c||i==chan?`<button data-i="${i}" aria-pressed="${i==chan}">${n} ${c}</button>`:""}).join("");
+  $("ot").textContent=q?"Haku":year=="?"?"Vuosi ei tiedossa":year=="kaikki"?"1995–2001":year=="top"?"Top 20":year;
   $("oc").textContent=list.length==1?"1 klippi":list.length+" klippiä";
   $("qx").hidden=!q;rows();yearInfo();store("jyrki2",{year})}
 function rows(){
-  $("rivit").innerHTML=list.slice(0,shown).map(r=>`<a href="${r.url}" target="_blank" rel="noopener" data-id="${r.id}" aria-current="${r==cur}" class="${bad.has(r.id)?"rikki":""}"><b>${E(r.name)}</b><time>${r.len}</time><em>${E(r.t)}</em><small>${r.when}, ${r.type}</small></a>`).join("")||`<p class="tyhja">Ei osumia. Kokeile artistin nimeä tai valitse vuosi.</p>`;
+  const top=suosio||year=="top"&&!q;
+  $("rivit").innerHTML=list.slice(0,shown).map((r,i)=>`<a href="${r.url}" target="_blank" rel="noopener" data-id="${r.id}" aria-current="${r==cur}" class="${bad.has(r.id)?"rikki":""}"><b>${top?i+1+". ":""}${E(r.name)}</b><time>${top?luku(r.n):r.len}</time><em>${E(r.t)}</em><small>${r.when}, ${r.type}${top?", "+r.len:""}</small></a>`).join("")||`<p class="tyhja">Ei osumia. Kokeile artistin nimeä tai valitse vuosi.</p>`;
   $("lisaa").hidden=list.length<=shown;$("lisaa").textContent=`Näytä loput ${list.length-shown}`}
 $("lisaa").onclick=()=>{shown=1e4;rows()};
-$("teemat").onclick=e=>{const b=e.target.closest("button");if(!b)return;chan=+b.dataset.i;shown=40;const x=$("teemat").scrollLeft;refresh();$("teemat").scrollLeft=x};
+$("teemat").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="suosio")suosio=!suosio;else chan=+b.dataset.i;shown=40;const x=$("teemat").scrollLeft;refresh();$("teemat").scrollLeft=x};
 $("etsi").onsubmit=e=>{e.preventDefault();$("q").blur()};
 $("etsi").onreset=()=>setTimeout(()=>{q="";chan=0;refresh()});
 $("q").oninput=e=>{q=e.target.value.trim();chan=0;shown=40;refresh()};
@@ -838,7 +854,7 @@ const leve=matchMedia("(min-width:1000px) and (min-height:501px)");
 function mitta(){B.style.setProperty("--yla",$("yla").offsetHeight+"px")}
 function ylos(){const o=$("opas");if(leve.matches)o.scrollTop=0;else{mitta();const kiinni=getComputedStyle($("yla")).position=="sticky"?$("yla").offsetHeight:0;scrollTo({top:scrollY+o.getBoundingClientRect().top-kiinni,behavior:calm?"auto":"smooth"})}}
 function opas(x){B.classList.toggle("auki",x);$("opas").hidden=!x;$("ohj").setAttribute("aria-expanded",x);$("ohjt").textContent=x?"Nauhat":"Ohjelmat";if(x)requestAnimationFrame(ylos);else scrollTo({top:0,behavior:calm?"auto":"smooth"})}
-$("ohj").onclick=()=>opas($("opas").hidden);addEventListener("resize",()=>{mitta();sovita()});
+$("ohj").onclick=()=>{opas($("opas").hidden);aani("naks")};addEventListener("resize",()=>{mitta();sovita()});
 $("ti").onclick=()=>$("tietoa").showModal();$("tietoa").onclick=e=>{if(e.target==$("tietoa"))$("tietoa").close()};
 
 /* Mitä vuonna nähtiin */
@@ -846,9 +862,9 @@ function group(rs){const m=new Map;rs.forEach(r=>r.art.forEach(a=>m.set(a,(m.get
 const names=g=>`<p class="nimet">${g.map(([a],i)=>`<span><button data-a="${E(a)}">${E(a)}</button>${i<g.length-1?",":""}</span>`).join(" ")}</p>`;
 const SKIP=["Jyrki","Festariraportti","Mainoskatko","Jyrki Goes Movies","Jyrki Spotlight","Jyrki Dance","Ministry of Sound","Rap SM","Ankkarock","Diesel","Jyrki Countdown"];
 function yearInfo(){
-  const T=TAPES.find(t=>t[0]==year),rs=(year=="kaikki"?DB:DB.filter(r=>r.y.includes(year))).filter(r=>!SKIP.includes(r.name));
+  const T=TAPES.find(t=>t[0]==year),rs=DB.filter(r=>mukana(r,year)).filter(r=>!SKIP.includes(r.name));
   const H=group(rs.filter(kind("H"))),L=group(rs.filter(r=>/[LI]/.test(r.k))),V=VID.filter(v=>year=="kaikki"||v.y==year),D=DVD.filter(d=>year=="kaikki"||d.y.includes(year));
-  $("vd").hidden=!!q;$("vs").textContent=year=="?"?"Tietoa näistä klipeistä":year=="kaikki"?"Mitä vuosina 1995–2001 nähtiin":"Mitä vuonna "+year+" nähtiin";
+  $("vd").hidden=!!q;if(year=="top"){$("vs").textContent="Mistä lista tulee";$("vuosi").innerHTML=`<p>Arkiston 20 katsotuinta klippiä YouTuben laskurin mukaan 22.12.2026. Kaikkia ${DB.length} klippiä on katsottu yhteensä ${luku(DB.reduce((n,r)=>n+r.n,0))} kertaa.</p>`;return}$("vs").textContent=year=="?"?"Tietoa näistä klipeistä":year=="kaikki"?"Mitä vuosina 1995–2001 nähtiin":"Mitä vuonna "+year+" nähtiin";
   let h=`<p>${T[3]}</p>`;
   if(year=="kaikki"){const g=group(rs).slice(0,10);h+=`<div class="palkit"><h3>Eniten klippejä</h3>${g.map(([a,n])=>`<button data-a="${E(a)}">${E(a)}<span style="--w:${n/g[0][1]*100}%">${n}</span></button>`).join("")}</div>`}
   h+=(H.length?`<h3>Haastattelussa</h3>${names(H)}`:"")+(L.length?`<h3>Soittivat livenä</h3>${names(L)}`:"")+(V.length?`<h3>Musiikkivideoina</h3><ul class="biisit">${V.map(v=>`<li><b>${E(v.a)}:</b> ${byId[v.id]?`<a href="${byId[v.id].url}" data-id="${v.id}" target="_blank" rel="noopener">${E(v.s)}</a>`:E(v.s)}</li>`).join("")}</ul>`:"");
@@ -856,13 +872,42 @@ function yearInfo(){
   $("vuosi").innerHTML=h}
 $("vuosi").onclick=e=>{const b=e.target.closest("[data-a]"),a=e.target.closest("[data-id]");if(b)search(b.dataset.a);else if(a)soita(e,a.dataset.id)};
 
+/* Nauhurin äänet */
+/* Nauhurin äänet lasketaan selaimessa: ei äänitiedostoja. moodi = soiva osa, sihi = suodatettu kohina, t ja kestot sekunteina */
+const SR=44100;
+const moodi=(b,t,f,d,a)=>{for(let i=t*SR|0,n=0;i<b.length&&n<d*7*SR;i++,n++)b[i]+=a*Math.sin(6.28319*f*n/SR)*Math.exp(-n/(d*SR))*Math.min(1,n/16)};
+const sihi=(b,t,l,a,f,q,e)=>{let y=0,z=0;const m=l*SR|0;for(let i=t*SR|0,n=0;n<m&&i<b.length;i++,n++){const u=n/m,k=2*Math.sin(3.14159*Math.min(9000,typeof f=="number"?f:f(u))/SR),h=Math.random()*2-1-y-q*z;z+=k*h;y+=k*z;b[i]+=a*z*e(u,n/SR)}};
+const isku=u=>Math.exp(-5*u),huoju=(s,hz,v)=>1-v+v*Math.sin(6.28319*hz*s);
+const surina=(b,t,l,a,f,e)=>{let p=0;const m=l*SR|0;for(let i=t*SR|0,n=0;n<m&&i<b.length;i++,n++){const u=n/m;p+=f(u)/SR;let s=0;for(let k=1;k<6;k++)s+=Math.sin(6.28319*p*k)/k;b[i]+=a*s*e(u,n/SR)}};
+const kolahdus=(b,t,v,f=1)=>{moodi(b,t,196*f,.03,.36*v);moodi(b,t,415*f,.024,.36*v);moodi(b,t,930*f,.012,.28*v);moodi(b,t,1580*f,.006,.14*v);sihi(b,t,.045,.85*v,1250,.75,isku)};
+const naps=(b,t,v)=>{sihi(b,t,.011,.75*v,3700,.7,isku);moodi(b,t,2130,.005,.24*v);moodi(b,t,3370,.0035,.15*v)};
+const TEE={
+  naks:[.2,b=>{naps(b,0,.8);kolahdus(b,.013,.85);naps(b,.05,.35)}],
+  seis:[.28,b=>{naps(b,0,.5);kolahdus(b,.01,1,.86);moodi(b,.03,905,.03,.05);moodi(b,.03,1390,.022,.04);kolahdus(b,.075,.4,1.2);naps(b,.082,.4)}],
+  kasetti:[1.05,b=>{sihi(b,0,.31,.34,u=>1100+900*u,.55,(u,s)=>4*u*(1-u)*huoju(s,53,.35));naps(b,.02,.3);
+    kolahdus(b,.335,1.1,.82);naps(b,.345,.6);
+    surina(b,.39,.5,.06,u=>112+22*Math.min(1,u*3),(u,s)=>Math.min(1,u*9)*Math.min(1,(1-u)*7)*huoju(s,24,.2));
+    sihi(b,.39,.5,.13,2100,.5,(u,s)=>Math.min(1,u*9)*Math.min(1,(1-u)*7)*huoju(s,24,.45));
+    moodi(b,.63,330,.02,.26);naps(b,.632,.45);kolahdus(b,.88,.7,1.05);naps(b,.9,.4)}],
+  eteen:[.86,b=>kela(b,u=>430+860*Math.pow(Math.min(1,u*1.5),.7))],
+  taakse:[.86,b=>kela(b,u=>1240-760*Math.pow(u,.8))]};
+const kela=(b,f)=>{naps(b,0,.7);kolahdus(b,.012,.7);const e=(u,s)=>Math.min(1,u*8)*Math.min(1,(1-u)*8)*huoju(s,29,.22);surina(b,.05,.68,.05,f,e);sihi(b,.05,.68,.16,u=>2.3*f(u),.45,e);kolahdus(b,.74,.55,1.1);naps(b,.745,.35)};
+const tee=n=>{const[l,f]=TEE[n],b=new Float32Array(SR*l|0);f(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x));for(let i=0;i<b.length;i++)b[i]*=.8/m*Math.min(1,(b.length-i)/400);return b};
+let ac=null,aanet=true;const purkki={};try{aanet=localStorage.getItem("jyrki-aanet")!="0"}catch{}
+$("aanet").checked=aanet;$("aanet").onchange=e=>{aanet=e.target.checked;try{localStorage.setItem("jyrki-aanet",aanet?1:0)}catch{}aani("naks")};
+Object.keys(TEE).forEach((n,i)=>setTimeout(()=>purkki[n]||(purkki[n]=tee(n)),700+i*60));
+function aani(n,v=.5){if(!aanet)return;try{const A=window.AudioContext||window.webkitAudioContext;ac=ac||new A;if(ac.state!="running")ac.resume();
+  const d=purkki[n]||(purkki[n]=tee(n)),b=ac.createBuffer(1,d.length,SR),s=ac.createBufferSource(),g=ac.createGain();b.getChannelData(0).set(d);s.buffer=b;g.gain.value=v;s.connect(g).connect(ac.destination);s.start()}catch{}}
+
 /* Nauhuri. YouTube-soitin ladataan valmiiksi jo ennen ensimmäistä painallusta, koska iPhone sallii äänellisen toiston
    vain, jos soitin on olemassa painallushetkellä. Jos selain silti estää äänen, klippi alkaa äänettömänä ja sivu tarjoaa ääninapin. */
 let nt=0,vt=0,alku=0,kansi=650;
 function pick(r){if(!r)return;cur=r;const y=r.y.includes(year)?year:r.y[0];
-  $("peitto").href=r.url;$("peitto").setAttribute("aria-label","Toista: "+r.name);$("kanava").textContent=yy(y);$("mika").innerHTML=`<b>${E(r.name)}</b>`;
+  $("peitto").href=r.url;$("peitto").setAttribute("aria-label","Toista: "+r.name);$("kanava").textContent=year=="top"&&TOP.includes(r)?TOP.indexOf(r)+1+".":yy(y);laske(r.n);$("mika").innerHTML=`<b>${E(r.name)}</b>`;
   $("nimi").textContent=$("nimi").title=r.name;$("lvuosi").textContent=y=="?"?"??":"-"+yy(y);$("aihe").textContent=$("aihe").title=r.t;$("tieto").innerHTML=`${r.when}, ${r.len}, <a href="${r.url}" target="_blank" rel="noopener">${E(r.src)}</a>`;sovita();kerros(0);
   document.querySelectorAll("#rivit a").forEach(a=>a.setAttribute("aria-current",a.dataset.id==r.id))}
+$("laskuri").innerHTML=Array(7).fill("<span><i>0\n1\n2\n3\n4\n5\n6\n7\n8\n9</i></span>").join("");
+function laske(n){const s=String(n).padStart(7,"0");$("laskuri").querySelectorAll("i").forEach((e,i)=>e.style.setProperty("--n",s[i]));$("laskuri").setAttribute("aria-label",luku(n)+" katselua YouTubessa")}
 function sovita(){const n=$("nimi");n.style.fontSize="";let s=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth&&s>14)n.style.fontSize=--s+"px";
   const a=$("aihe");a.style.fontSize="";s=parseFloat(getComputedStyle(a).fontSize);while(a.scrollHeight>a.clientHeight+1&&s>12)a.style.fontSize=(s-=.5)+"px"}
 document.fonts&&document.fonts.ready.then(sovita);
@@ -894,15 +939,15 @@ function toista(){if(mode=="link"){open(cur.url,"_blank","noopener");return}ele(
   if(on&&ready){if(P.getPlayerState()==1)P.pauseVideo();else{pyori(true);P.playVideo()}return}
   if(on)return;
   if(ready&&P.getPlayerState()==2){virta(true);pyori(true);kansi=650;peita();P.playVideo()}else play(cur)}
-$("toista").onclick=toista;$("seis").onclick=()=>{if(on)kiinni()};
-$("peitto").onclick=e=>{if(mode=="link")return;e.preventDefault();if(!on)toista()};
+$("toista").onclick=()=>{toista();aani("naks")};$("seis").onclick=()=>{if(on)kiinni();aani("seis")};
+$("peitto").onclick=e=>{if(mode=="link")return;e.preventDefault();if(!on){toista();aani("naks")}};
 $("edel").onclick=()=>kelaa(-1);$("seur").onclick=()=>kelaa(1);
 $("aani").onclick=()=>{ele();if(P.getPlayerState()!=1)P.playVideo()};
 setInterval(()=>{if(!on||!ready||!P.getDuration)return;const d=P.getDuration();if(d&&P.getPlayerState()==1)kerros(Math.min(1,P.getCurrentTime()/d));if(hiljaa&&P.getPlayerState()==1&&!P.isMuted()){hiljaa=false;$("aani").hidden=true}},1000);
 
 /* Näppäimet: 5 6 7 8 9 0 1 = vuosi, nuolet = klippi ja vuosi, välilyönti = tauko, O = ohjelmat */
 addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT/.test(e.target.tagName)||$("tietoa").open)return;const k=e.key,n=YS.find(y=>String(y).at(-1)==k);
-  if(n){ele();valitse(n)}else if(k=="ArrowRight")kelaa(1);else if(k=="ArrowLeft")kelaa(-1);
+  if(n){ele();valitse(n);aani("kasetti")}else if(k=="ArrowRight")kelaa(1);else if(k=="ArrowLeft")kelaa(-1);
   else if((k=="ArrowUp"||k=="ArrowDown")&&$("opas").hidden){const i=YS.indexOf(year);valitse(YS[((i<0?0:i)+(k=="ArrowUp"?1:6))%7])}
   else if(k==" "&&!/BUTTON|A|SUMMARY/.test(e.target.tagName))toista()
   else if(k=="o"||k=="O")opas($("opas").hidden);else if(k=="Escape"&&!$("opas").hidden)opas(false);else return;e.preventDefault()});
@@ -915,7 +960,7 @@ if(location.protocol=="file:")setMode("link");
 else{const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>setMode("link");document.head.append(s);setTimeout(()=>setMode("link"),9000)}
 
 /* Aloitus */
-function hashvuosi(){const h=location.hash.slice(1),m=h.match(/^vuosi-(\d{4})$/);return m&&YS.includes(+m[1])?+m[1]:h=="kaikki"?"kaikki":h=="ei-paivaysta"?"?":null}
+function hashvuosi(){const h=location.hash.slice(1),m=h.match(/^vuosi-(\d{4})$/);return m&&YS.includes(+m[1])?+m[1]:h=="kaikki"?"kaikki":h=="katsotuimmat"?"top":h=="ei-paivaysta"?"?":null}
 const S=store("jyrki2"),hv=hashvuosi();if(hv!==null)year=hv;else if(S&&TAPES.some(t=>t[0]===S.year))year=S.year;
 refresh();jonoksi();pick(jono[0]);mitta();
 addEventListener("hashchange",()=>{const y=hashvuosi();if(y!==null&&y!==year)valitse(y)});
