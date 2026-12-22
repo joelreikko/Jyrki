@@ -872,7 +872,7 @@ $("vuosi").onclick=e=>{const b=e.target.closest("[data-a]"),a=e.target.closest("
 /* Katselulaskuri: yhteiset luvut Abacus-palvelussa (hit = +1, get = luku). Palvelussa ei voi listata lukuja, joten
    kun klipin katselut osuvat johonkin tasoon, klippi kirjataan sen tason jäsenluetteloon. Top 20 luetaan ylimmältä
    tasolta, jolla on vähintään 20 jäsentä. Muualla kuin julkisella sivulla käytetään testilaskuria. */
-const kpl=n=>n==1?"1 katselu":luku(n)+" katselua",OMA=location.hostname=="joelreikko.github.io"&&!/testi/.test(location.search),NS=OMA?"jyrki-rewind":"jyrki-rewind-testi";
+const kpl=n=>n==1?"1 katselu":luku(n)+" katselua",OMA=location.protocol=="https:"&&!/claude/.test(location.hostname)&&!/testi/.test(location.search),NS=OMA?"jyrki-rewind":"jyrki-rewind-testi";
 const TASOT=[1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765,10946],AAKKOSET="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const numero=id=>[...id.slice(0,8)].reduce((n,c)=>n*64+AAKKOSET.indexOf(c),0),NUMEROT=new Map(DB.map(r=>[numero(r.id),r]));
 let vihko={n:{},t:{},j:{},k:{}};try{vihko={...vihko,...JSON.parse(localStorage.getItem(NS))}}catch{}
