@@ -217,7 +217,7 @@ dialog form{margin-top:10px}dialog form button{height:48px;padding:0 22px;border
 <dialog id="tietoa" aria-labelledby="th"><h2 id="th">Tietoa sivusta</h2>
   <p>JYRKI rewind on epävirallinen fanisivu. Sillä ei ole yhteyttä MTV:hen, Funny-Filmsiin tai klippien lataajiin. Jyrkin logon ja ohjelman oikeudet kuuluvat niiden omistajille.</p>
   <p>Videot toistuvat YouTubesta lataajien omilta kanavilta. Mukana on <span id="cov"></span>.</p>
-  <p>Laskuri näyttää klipin katselukerrat YouTubessa. Luvut on haettu 22.12.2026, eivätkä ne päivity itsestään.</p>
+  <p>Laskuri näyttää, montako kertaa klippiä on katsottu täällä JYRKI rewindissä. Katselu kertyy, kun klippi on pyörinyt 10 sekuntia. Luvut pitää tallessa ulkoinen <a href="https://v2.jasoncameron.dev/abacus/">Abacus-laskuri</a>, jolle lähetetään vain klipin tunnus.</p>
   <p>Päivät ja vuodet ovat klippien lataajien ilmoittamia. Jos vuosi on päätelty esimerkiksi haastattelussa esitellystä albumista, edessä lukee ”noin”. Päiväämättömät klipit löytyvät omalta nauhaltaan.</p>
   <details><summary>Lähteet</summary><ul>
   <li><a href="https://fi.wikipedia.org/wiki/Jyrki_(televisio-ohjelma)">Wikipedia: Jyrki (televisio-ohjelma)</a></li>
@@ -753,9 +753,6 @@ const TAPES=[
 ["?","??? ei päiväystä","#9a9aa8","Näistä klipeistä ei löytynyt lähetysvuotta. Mukana on Ville Valo vastaamassa katsojien puheluihin, Michael Monroen livekeikka, Kent, Boyzone ja nippu alkuperäisiä mainoskatkoja."],
 ["kaikki","Koko laatikollinen","#fff","Alla näkyy, ketkä esiintyvät arkistossa useimmin. Se kertoo myös siitä, kenen fanit ovat säästäneet nauhansa."]];
 
-/* YouTuben katselukerrat 22.12.2026 samassa järjestyksessä kuin klipit */
-const KATSELUT="85601 17997 6632 144798 10550 5097 1403 453737 555 4774 31242 1523 567 746 93 845 132580 2419 28265 32655 75444 86446 7908 13226 1713 18996 1421 23726 1174 2318 27911 636 1995 3318 2615 5665 325 444 219 664 542 234 206 292 2300 692 530 2836 337 153 2542 1100 6895 465 90929 82 1034 412 3756 1106 7559 8881 198 1969 6066 807 10022 6135 5027 4420 1769 792 1590 9066 369 20 598805 7944 30043 5401 10161 2521 4423 221 9751 24415 3598 23753 28077 373 13454 1827 271 1451 2263 133198 492 65847 194 92407 44194 2661 5704 28539 10329 137350 12372 2520 2331 15588 1481 79043 5838 48281 1144 683 1169 904 1550 2509 1231 633 502 21565 22634 35408 43396 16492 712 8180 467 11642 2010 2419 1266 6200 41800 24334 22326 9579 6403 2450 5788 2854 276450 113350 447 2423 7186 708 1669 13965 18579 1473 4217 1629 512 348 138 6827 5831 3138 605 9107 75902 647 27449 1408 8294 2518 1892 829 978 1545 387 8313 349 704 1665 701 1295 2196 56 160 775 15947 18578 4832 8354 34518 1035 3951 2976 20259 14580 6133 1975 3444 783 9682 22074 4288 1287 1031 1668 1287 215 335 5330 3198 9529 5466 5164 3211 1641 336 4211 1999 4585 2257 680 17733 457 407 5969 3302 3637 30666 577 7441 1960 469 18985 20111 2349 1075 264 594 661 1030 364 8383 9144 14367 20815 3645 1308 1237 1923 3038 2663 818 615 13631 7695 9445 1428 1575 1920 13496 4822 5701 4274 112 10982 1711 72520 3629 2390 18505 16718 39028 12720 3891 5272 1719 53287 27326 2928 1297 2079 4017 601 30810 18824 7135 6652 34172 572 3786 3027 4156 866 3288 3139 3907 70 4091 10671 250 149 3489 2668 2231 3972 14887 997 152 444 13007 340 871 370 420 5919 20968 2491 9415 2138 1135 2076 1122 579 199 696 1047 391 331 1116 275 295 377 281 627 352 4575 2546 1911 32204 20242 210041 7989 40439 1440 3491 1211 16385 965 988 2921 7948 47284 2914 625 1481 2190 9550 4725 30290 896 1216 11945 33706 9388 1881 9909 943 13549 13814 7358 2429 23394 1044 1541 4087 1075 1147 3699 2402 4248 1086 5805 1038 2368 839 15931 6205 1035 21196 14533 1491 1449 1453 5993 4113 2367 1809 1272 1016 2110 1240 28891 16533 153 5023 820 2347 228 1933 18985 33480 58733 1458 14616 11181 4027 37130 1413 2297 1191 28455 4319 8678 257388 288434 2671 383 544 174 1758 1551 2600 633 2558 393 351 926 1770 738 436 469 165 136 1391 341 893 190 2273 3987 382 336".split(" ").map(Number);
-
 /* Klippi, josta kukin vuosi alkaa */
 const START={1995:"a1qsgiuNCQk",1996:"Z-_a2mDUJQ0",1997:"_28-nXtItII",1998:"-5VlQIoU_g8",1999:"SUZq4GhQMJc",2000:"bi6_dLGLC08",2001:"QclsYXd7PMM","?":"g6osAWRQQ7o",kaikki:"a1qsgiuNCQk"};
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
@@ -765,7 +762,7 @@ const ja=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" ja "+a.at(-1);
 const secs=t=>t.split(":").reduce((n,x)=>n*60+ +x,0);
 
 const DB=RAW.trim().split("\n").map((r,i)=>{
-  const [id,y,d,k,a,t,len,src,f="",s=""]=r.split("|"),o={i,id,k,t,len,src,f,n:KATSELUT[i]||0,s:+s||0,art:a.split(";").map(x=>x.trim()),est:y[0]=="~"};
+  const [id,y,d,k,a,t,len,src,f="",s=""]=r.split("|"),o={i,id,k,t,len,src,f,n:0,s:+s||0,art:a.split(";").map(x=>x.trim()),est:y[0]=="~"};
   const p=y.replace("~","");
   o.y=p=="?"?["?"]:p.includes("-")?p.split("-").map(x=>1900+ +x):[+p];
   const [iso,txt]=d.split(":");
@@ -775,14 +772,14 @@ const DB=RAW.trim().split("\n").map((r,i)=>{
   o.name=ja(o.art);o.url=`https://www.youtube.com/watch?v=${id}${o.s?"&t="+o.s:""}`;
   o.type=[..."KIHLVPFEJM"].filter(x=>k.includes(x)).slice(0,2).map(x=>TY[x]).join(", ");
   o.hay=[o.name,t,src,o.when,o.type].join(" ").toLowerCase();return o});
-const TOP=DB.slice().sort((a,b)=>b.n-a.n).slice(0,20),luku=n=>n.toLocaleString("fi-FI"),mukana=(r,y)=>y=="kaikki"||(y=="top"?TOP.includes(r):r.y.includes(y));
+let TOP=[];const luku=n=>n.toLocaleString("fi-FI"),mukana=(r,y)=>y=="kaikki"||(y=="top"?TOP.includes(r):r.y.includes(y));
 const byId=Object.fromEntries(DB.map(r=>[r.id,r]));
 const VID=VIDEOS.trim().split("\n").map(r=>{const[y,a,s,id]=r.split("|");return{y:y=="?"?"?":+y.replace("~",""),a,s,id}});
 const has=n=>r=>r.art.includes(n),kind=c=>r=>r.k.includes(c),flag=c=>r=>r.f.includes(c);
 const CH=[["Kaikki",()=>1],["Haastattelut",kind("H")],["Livet",r=>/[LI]/.test(r.k)],["Ulkomaan tähdet",flag("u")],["Pitkät",r=>secs(r.len)>=1500],["Metalli",flag("m")],["Hiphop",flag("h")],["Apulanta",has("Apulanta")],["HIM",has("HIM")],["Nylon Beat",has("Nylon Beat")],["Video Awards",kind("P")],["Festarit",kind("F")],["Juonnot",kind("J")],["Mainoskatkot",kind("M")]];
 
 
-let year=1995,chan=0,q="",list=[],cur=null,shown=40,mode="",P=null,ready=false,on=false,odota=false,fails=0,jono=[],ji=0,suosio=false,cued="",hiljaa=false;const bad=new Set(DB.filter(flag("x")).map(r=>r.id)),B=document.body;
+let year=1995,chan=0,q="",list=[],cur=null,shown=40,mode="",P=null,ready=false,on=false,odota=false,fails=0,jono=[],ji=0,cued="",hiljaa=false;const bad=new Set(DB.filter(flag("x")).map(r=>r.id)),B=document.body;
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,YS=[1995,1996,1997,1998,1999,2000,2001];
 const yy=y=>y=="?"?"??":String(y).slice(2);
@@ -817,7 +814,7 @@ function setYear(y,c=0){y=isNaN(y)?y:+y;if(y!==year)lataa(y);year=y;q="";$("q").
 
 /* Jono: vuoden avausklippi ensin, loput sekaisin ja mainoskatko aina välillä. Vuoden loputtua kanava vaihtuu seuraavaan vuoteen. */
 const seka=a=>{for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
-function jonoksi(){if(year=="top"){jono=TOP.filter(r=>!bad.has(r.id));if(!jono.length)jono=TOP;ji=0;return}
+function jonoksi(){if(year=="top"){jono=TOP.filter(r=>!bad.has(r.id));if(!jono.length)jono=DB.filter(r=>!bad.has(r.id));ji=0;return}
   const p=DB.filter(r=>mukana(r,year)&&!bad.has(r.id)&&CH[chan][1](r)),s=year!="kaikki"&&!chan&&p.find(r=>r.id==START[year]);
   const ad=chan?[]:seka(p.filter(kind("M"))),o=seka(p.filter(r=>r!=s&&(chan||!r.k.includes("M"))));if(s)o.unshift(s);
   jono=[];o.forEach((r,i)=>{jono.push(r);if(i%5==4&&ad.length)jono.push(ad.pop())});if(!jono.length)jono=p.length?p:DB.slice();ji=0}
@@ -829,19 +826,19 @@ function kelaa(d){ele();if(!calm)document.querySelectorAll(".vauhti").forEach(g=
 /* Haku ja lista */
 function pool(){const w=q.toLowerCase().split(/\s+/).filter(Boolean);return w.length?DB.filter(r=>w.every(x=>r.hay.includes(x))):DB.filter(r=>mukana(r,year))}
 function refresh(){
-  const p=pool(),so=r=>r.y[1]&&year>0?year+"-14":r.sort,suos=suosio||year=="top"&&!q;list=p.filter(CH[chan][1]).sort((a,b)=>suos?b.n-a.n:so(a)<so(b)?-1:so(a)>so(b)?1:a.i-b.i);
+  const p=pool(),so=r=>r.y[1]&&year>0?year+"-14":r.sort,suos=year=="top"&&!q;list=p.filter(CH[chan][1]).sort((a,b)=>suos?b.n-a.n:so(a)<so(b)?-1:so(a)>so(b)?1:a.i-b.i);
   document.querySelectorAll(".v").forEach(b=>b.setAttribute("aria-pressed",b.dataset.y==year&&!q));
   document.querySelectorAll("#nauhat .nauha").forEach(b=>b.classList.toggle("sisalla",b.dataset.y==year));$("kasetti").style.setProperty("--c",TAPES.find(x=>x[0]==year)[2]);
-  $("teemat").innerHTML=(year=="top"&&!q?"":`<button id="suosio" aria-pressed="${suos}">Katsotuimmat ensin</button>`)+CH.map(([n,f],i)=>{const c=p.filter(f).length;return c||i==chan?`<button data-i="${i}" aria-pressed="${i==chan}">${n} ${c}</button>`:""}).join("");
+  $("teemat").innerHTML=CH.map(([n,f],i)=>{const c=p.filter(f).length;return c||i==chan?`<button data-i="${i}" aria-pressed="${i==chan}">${n} ${c}</button>`:""}).join("");
   $("ot").textContent=q?"Haku":year=="?"?"Vuosi ei tiedossa":year=="kaikki"?"1995–2001":year=="top"?"Top 20":year;
   $("oc").textContent=list.length==1?"1 klippi":list.length+" klippiä";
   $("qx").hidden=!q;rows();yearInfo();store("jyrki2",{year})}
 function rows(){
-  const top=suosio||year=="top"&&!q;
-  $("rivit").innerHTML=list.slice(0,shown).map((r,i)=>`<a href="${r.url}" target="_blank" rel="noopener" data-id="${r.id}" aria-current="${r==cur}" class="${bad.has(r.id)?"rikki":""}"><b>${top?i+1+". ":""}${E(r.name)}</b><time>${top?luku(r.n):r.len}</time><em>${E(r.t)}</em><small>${r.when}, ${r.type}${top?", "+r.len:""}</small></a>`).join("")||`<p class="tyhja">Ei osumia. Kokeile artistin nimeä tai valitse vuosi.</p>`;
+  const top=year=="top"&&!q;
+  $("rivit").innerHTML=list.slice(0,shown).map((r,i)=>`<a href="${r.url}" target="_blank" rel="noopener" data-id="${r.id}" aria-current="${r==cur}" class="${bad.has(r.id)?"rikki":""}"><b>${top?i+1+". ":""}${E(r.name)}</b><time>${top?kpl(r.n):r.len}</time><em>${E(r.t)}</em><small>${r.when}, ${r.type}${top?", "+r.len:""}</small></a>`).join("")||`<p class="tyhja">Ei osumia. Kokeile artistin nimeä tai valitse vuosi.</p>`;
   $("lisaa").hidden=list.length<=shown;$("lisaa").textContent=`Näytä loput ${list.length-shown}`}
 $("lisaa").onclick=()=>{shown=1e4;rows()};
-$("teemat").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="suosio")suosio=!suosio;else chan=+b.dataset.i;shown=40;const x=$("teemat").scrollLeft;refresh();$("teemat").scrollLeft=x};
+$("teemat").onclick=e=>{const b=e.target.closest("button");if(!b)return;chan=+b.dataset.i;shown=40;const x=$("teemat").scrollLeft;refresh();$("teemat").scrollLeft=x};
 $("etsi").onsubmit=e=>{e.preventDefault();$("q").blur()};
 $("etsi").onreset=()=>setTimeout(()=>{q="";chan=0;refresh()});
 $("q").oninput=e=>{q=e.target.value.trim();chan=0;shown=40;refresh()};
@@ -864,13 +861,38 @@ const SKIP=["Jyrki","Festariraportti","Mainoskatko","Jyrki Goes Movies","Jyrki S
 function yearInfo(){
   const T=TAPES.find(t=>t[0]==year),rs=DB.filter(r=>mukana(r,year)).filter(r=>!SKIP.includes(r.name));
   const H=group(rs.filter(kind("H"))),L=group(rs.filter(r=>/[LI]/.test(r.k))),V=VID.filter(v=>year=="kaikki"||v.y==year),D=DVD.filter(d=>year=="kaikki"||d.y.includes(year));
-  $("vd").hidden=!!q;if(year=="top"){$("vs").textContent="Mistä lista tulee";$("vuosi").innerHTML=`<p>Arkiston 20 katsotuinta klippiä YouTuben laskurin mukaan 22.12.2026. Kaikkia ${DB.length} klippiä on katsottu yhteensä ${luku(DB.reduce((n,r)=>n+r.n,0))} kertaa.</p><p>Listalla on ${TOP.filter(r=>r.f.includes("x")).length} klippiä, joiden toiston lataaja on estänyt muilla sivuilla. Ne avautuvat YouTubeen, ja nauhuri hyppää niiden yli.</p>`;return}$("vs").textContent=year=="?"?"Tietoa näistä klipeistä":year=="kaikki"?"Mitä vuosina 1995–2001 nähtiin":"Mitä vuonna "+year+" nähtiin";
+  $("vd").hidden=!!q;if(year=="top"){$("vs").textContent="Mistä lista tulee";$("vuosi").innerHTML="<p>Klipit, joita on katsottu eniten täällä JYRKI rewindissä. Katselu kertyy, kun klippi on pyörinyt 10 sekuntia, ja lista elää katsojien mukaan.</p>";return}$("vs").textContent=year=="?"?"Tietoa näistä klipeistä":year=="kaikki"?"Mitä vuosina 1995–2001 nähtiin":"Mitä vuonna "+year+" nähtiin";
   let h=`<p>${T[3]}</p>`;
   if(year=="kaikki"){const g=group(rs).slice(0,10);h+=`<div class="palkit"><h3>Eniten klippejä</h3>${g.map(([a,n])=>`<button data-a="${E(a)}">${E(a)}<span style="--w:${n/g[0][1]*100}%">${n}</span></button>`).join("")}</div>`}
   h+=(H.length?`<h3>Haastattelussa</h3>${names(H)}`:"")+(L.length?`<h3>Soittivat livenä</h3>${names(L)}`:"")+(V.length?`<h3>Musiikkivideoina</h3><ul class="biisit">${V.map(v=>`<li><b>${E(v.a)}:</b> ${byId[v.id]?`<a href="${byId[v.id].url}" data-id="${v.id}" target="_blank" rel="noopener">${E(v.s)}</a>`:E(v.s)}</li>`).join("")}</ul>`:"");
   h+=D.map(d=>`<h3>Lost Tapes ${d.n}, ${d.k}</h3><p>DVD:llä julkaistut studiolivet. Alleviivatut löytyvät myös klippeinä. Levyllä haastateltavina ${d.h}.</p><ul class="biisit">${d.l.split(";").map(x=>{const[a,s]=x.split("|"),c=DB.find(r=>r.art.some(n=>n==a||a.startsWith(n+" "))&&/[LPI]/.test(r.k)&&r.y.some(y=>d.y.includes(y))&&r.t.toLowerCase().includes(s.toLowerCase()));return`<li><b>${E(a)}:</b> ${c?`<a href="${c.url}" data-id="${c.id}" target="_blank" rel="noopener">${E(s)}</a>`:E(s)}</li>`}).join("")}</ul>`).join("");
   $("vuosi").innerHTML=h}
 $("vuosi").onclick=e=>{const b=e.target.closest("[data-a]"),a=e.target.closest("[data-id]");if(b)search(b.dataset.a);else if(a)soita(e,a.dataset.id)};
+
+/* Katselulaskuri: yhteiset luvut Abacus-palvelussa (hit = +1, get = luku). Palvelussa ei voi listata lukuja, joten
+   kun klipin katselut osuvat johonkin tasoon, klippi kirjataan sen tason jäsenluetteloon. Top 20 luetaan ylimmältä
+   tasolta, jolla on vähintään 20 jäsentä. Muualla kuin julkisella sivulla käytetään testilaskuria. */
+const kpl=n=>n==1?"1 katselu":luku(n)+" katselua",OMA=location.hostname=="joelreikko.github.io"&&!/testi/.test(location.search),NS=OMA?"jyrki-rewind":"jyrki-rewind-testi";
+const TASOT=[1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765,10946],AAKKOSET="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const numero=id=>[...id.slice(0,8)].reduce((n,c)=>n*64+AAKKOSET.indexOf(c),0),NUMEROT=new Map(DB.map(r=>[numero(r.id),r]));
+let vihko={n:{},t:{},j:{},k:{}};try{vihko={...vihko,...JSON.parse(localStorage.getItem(NS))}}catch{}
+const talteen=()=>{try{localStorage.setItem(NS,JSON.stringify(vihko))}catch{}};
+let pyynnot=[],leimat=[],pumppu=false,viat=0;
+/* Palvelu sallii 30 pyyntöä 10 sekunnissa. Katsojan omat katselut ohittavat jonossa listan päivityksen. */
+function pyyda(polku,kiire){return new Promise(ok=>{const p={polku,ok,y:0};kiire?pyynnot.unshift(p):pyynnot.push(p);pumppaa()})}
+async function pumppaa(){if(pumppu)return;pumppu=true;while(pyynnot.length){const n=Date.now();leimat=leimat.filter(x=>n-x<10500);if(leimat.length>=27){await new Promise(ok=>setTimeout(ok,250));continue}leimat.push(n);haeLuku(pyynnot.shift())}pumppu=false}
+async function haeLuku(p){if(viat>4)return p.ok();try{const v=await fetch("https://abacus.jasoncameron.dev/"+p.polku,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+  if(v.status==429&&p.y++<3){setTimeout(()=>{pyynnot.unshift(p);pumppaa()},2500);return}
+  viat=0;p.ok(v.ok?(await v.json()).value:v.status==404?0:undefined)}catch{viat++;p.ok()}}
+function kirjaa(r,n){if(typeof n!="number")return;r.n=n;vihko.n[r.id]=n;vihko.t[r.id]=Date.now();talteen();if(r==cur)laske(n)}
+const tuore=r=>Date.now()-(vihko.t[r.id]||0)<6e5,paivita=async(r,kiire)=>{if(!tuore(r))kirjaa(r,await pyyda(`get/${NS}/k.${r.id}`,kiire))};
+async function katsottu(r){if(Date.now()-(vihko.k[r.id]||0)<18e5)return;vihko.k[r.id]=Date.now();const n=await pyyda(`hit/${NS}/k.${r.id}`,true);if(!n)return;kirjaa(r,n);teeTop();
+  if(TASOT.includes(n)){const p=await pyyda(`hit/${NS}/t.${n}`,true);if(p)pyyda(`create/${NS}/t.${n}.${p}?initializer=${numero(r.id)}`,true)}}
+function teeTop(){const u=DB.filter(r=>r.n>0).sort((a,b)=>b.n-a.n||a.i-b.i).slice(0,20),muuttui=u.some((r,i)=>r!=TOP[i]);TOP=u;const b=document.querySelector(".nauha[data-y=top]");b.hidden=!u.length;b.lastChild.textContent=u.length;b.setAttribute("aria-label",`TOP 20 Katsotuimmat, ${u.length} klippiä`);
+  if(year=="top"&&!q){if(muuttui)refresh();else rows()}}
+async function haeTop(){let koot=[];do koot=koot.concat(await Promise.all(TASOT.slice(koot.length,koot.length+6).map(t=>pyyda(`get/${NS}/t.${t}`))));while(koot.at(-1)>=20&&koot.length<TASOT.length);
+  let i=koot.length-1;while(i>0&&!(koot[i]>=20))i--;const t=TASOT[i],m=Math.min(koot[i]||0,90);
+  await Promise.all(Array.from({length:m},async(_,k)=>{const a=t+"."+(k+1),n=vihko.j[a]||(vihko.j[a]=await pyyda(`get/${NS}/t.${a}`)),r=NUMEROT.get(n);if(r){if(!r.n)r.n=t;await paivita(r);teeTop()}else if(!n)delete vihko.j[a]}));talteen()}
 
 /* Nauhurin äänet */
 /* Nauhurin äänet lasketaan selaimessa: ei äänitiedostoja. moodi = soiva osa, sihi = suodatettu kohina, t ja kestot sekunteina */
@@ -901,13 +923,13 @@ function aani(n,v=.5){if(!aanet)return;try{const A=window.AudioContext||window.w
 
 /* Nauhuri. YouTube-soitin ladataan valmiiksi jo ennen ensimmäistä painallusta, koska iPhone sallii äänellisen toiston
    vain, jos soitin on olemassa painallushetkellä. Jos selain silti estää äänen, klippi alkaa äänettömänä ja sivu tarjoaa ääninapin. */
-let nt=0,vt=0,alku=0,kansi=650;
+let nt=0,vt=0,alku=0,kansi=650,soinut=0;
 function pick(r){if(!r)return;cur=r;const y=r.y.includes(year)?year:r.y[0];
-  $("peitto").href=r.url;$("peitto").setAttribute("aria-label","Toista: "+r.name);$("kanava").textContent=year=="top"&&TOP.includes(r)?TOP.indexOf(r)+1+".":yy(y);laske(r.n);$("mika").innerHTML=`<b>${E(r.name)}</b>`;
+  $("peitto").href=r.url;$("peitto").setAttribute("aria-label","Toista: "+r.name);$("kanava").textContent=year=="top"&&TOP.includes(r)?TOP.indexOf(r)+1+".":yy(y);soinut=0;laske(r.n);if(mode=="embed")paivita(r,true);$("mika").innerHTML=`<b>${E(r.name)}</b>`;
   $("nimi").textContent=$("nimi").title=r.name;$("lvuosi").textContent=y=="?"?"??":"-"+yy(y);$("aihe").textContent=$("aihe").title=r.t;$("tieto").innerHTML=`${r.when}, ${r.len}, <a href="${r.url}" target="_blank" rel="noopener">${E(r.src)}</a>`;sovita();kerros(0);
   document.querySelectorAll("#rivit a").forEach(a=>a.setAttribute("aria-current",a.dataset.id==r.id))}
-$("laskuri").innerHTML=Array(7).fill("<span><i>0\n1\n2\n3\n4\n5\n6\n7\n8\n9</i></span>").join("");
-function laske(n){const s=String(n).padStart(7,"0");$("laskuri").querySelectorAll("i").forEach((e,i)=>e.style.setProperty("--n",s[i]));$("laskuri").setAttribute("aria-label",luku(n)+" katselua YouTubessa")}
+$("laskuri").innerHTML=Array(6).fill("<span><i>0\n1\n2\n3\n4\n5\n6\n7\n8\n9</i></span>").join("");
+function laske(n){const s=String(Math.min(n,999999)).padStart(6,"0");$("laskuri").querySelectorAll("i").forEach((e,i)=>e.style.setProperty("--n",s[i]));$("laskuri").setAttribute("aria-label",kpl(n)+" JYRKI rewindissä")}
 function sovita(){const n=$("nimi");n.style.fontSize="";let s=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth&&s>14)n.style.fontSize=--s+"px";
   const a=$("aihe");a.style.fontSize="";s=parseFloat(getComputedStyle(a).fontSize);while(a.scrollHeight>a.clientHeight+1&&s>12)a.style.fontSize=(s-=.5)+"px"}
 document.fonts&&document.fonts.ready.then(sovita);
@@ -946,7 +968,7 @@ $("toista").onclick=()=>{toista();aani("naks")};$("seis").onclick=()=>{if(on)kii
 $("peitto").onclick=e=>{if(mode=="link")return;e.preventDefault();if(!on){toista();aani("naks")}};
 $("edel").onclick=()=>kelaa(-1);$("seur").onclick=()=>kelaa(1);
 $("aani").onclick=()=>{ele();if(P.getPlayerState()!=1)P.playVideo()};
-setInterval(()=>{if(!on||!ready||!P.getDuration)return;const d=P.getDuration();if(d&&P.getPlayerState()==1)kerros(Math.min(1,P.getCurrentTime()/d));if(hiljaa&&P.getPlayerState()==1&&!P.isMuted()){hiljaa=false;$("aani").hidden=true}},1000);
+setInterval(()=>{if(!on||!ready||!P.getDuration)return;const d=P.getDuration();if(P.getPlayerState()==1&&++soinut==(d&&d<20?Math.max(3,Math.floor(d/2)):10))katsottu(cur);if(d&&P.getPlayerState()==1)kerros(Math.min(1,P.getCurrentTime()/d));if(hiljaa&&P.getPlayerState()==1&&!P.isMuted()){hiljaa=false;$("aani").hidden=true}},1000);
 
 /* Näppäimet: 5 6 7 8 9 0 1 = vuosi, nuolet = klippi ja vuosi, välilyönti = tauko, O = ohjelmat */
 addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT/.test(e.target.tagName)||$("tietoa").open)return;const k=e.key,n=YS.find(y=>String(y).at(-1)==k);
@@ -956,7 +978,7 @@ addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||/INPUT/.test(e
   else if(k=="o"||k=="O")opas($("opas").hidden);else if(k=="Escape"&&!$("opas").hidden)opas(false);else return;e.preventDefault()});
 
 function setMode(m){if(mode)return;mode=m;
-  if(m=="link"){odota=false;$("avaa").textContent="Katso YouTubessa";if(on){virta(false);pyori(false);clearTimeout(nt);clearTimeout(vt);lunta(false)}say("Tässä näkymässä klipit avautuvat YouTubeen.")}else lataaSoitin()}
+  if(m=="link"){odota=false;$("laskuri").hidden=$("laskuri").previousElementSibling.hidden=true;$("avaa").textContent="Katso YouTubessa";if(on){virta(false);pyori(false);clearTimeout(nt);clearTimeout(vt);lunta(false)}say("Tässä näkymässä klipit avautuvat YouTubeen.")}else{lataaSoitin();paivita(cur,true);setTimeout(haeTop,1200)}}
 addEventListener("securitypolicyviolation",e=>{if(/youtube/.test(e.blockedURI))setMode("link")});
 window.onYouTubeIframeAPIReady=()=>setMode("embed");
 if(location.protocol=="file:")setMode("link");
@@ -965,6 +987,7 @@ else{const s=document.createElement("script");s.src="https://www.youtube.com/ifr
 /* Aloitus */
 function hashvuosi(){const h=location.hash.slice(1),m=h.match(/^vuosi-(\d{4})$/);return m&&YS.includes(+m[1])?+m[1]:h=="kaikki"?"kaikki":h=="katsotuimmat"?"top":h=="ei-paivaysta"?"?":null}
 const S=store("jyrki2"),hv=hashvuosi();if(hv!==null)year=hv;else if(S&&TAPES.some(t=>t[0]===S.year))year=S.year;
+DB.forEach(r=>r.n=vihko.n[r.id]||0);teeTop();if(year=="top"&&!TOP.length)year=1995;
 refresh();jonoksi();pick(jono[0]);mitta();
 addEventListener("hashchange",()=>{const y=hashvuosi();if(y!==null&&y!==year)valitse(y)});
 const hrs=Math.floor(DB.reduce((n,r)=>n+secs(r.len),0)/3600),dv=DVD.reduce((n,d)=>n+d.l.split(";").length,0);
