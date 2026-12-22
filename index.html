@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Jyrki-aikakone</title>
+<meta name="claude:search" content="Epävirallinen fanien aikakone MTV3:n Jyrki-ohjelmaan 1995–2001. Valitse VHS-nauha vuoden mukaan ja katso haastatteluja, studiolivejä, festariraportteja ja kokonaisia lähetyksiä YouTubesta. Mukana haku, kanavat, vuosikohtainen esiintyjäluettelo ja Lost Tapes -DVD:iden sisältö. Sininen videoruutu, televisio ja nauhapino, samaa lajia kuin MTV Rewind.">
+<meta name="description" content="Valitse vuosi, laita nauha sisään ja katso Jyrkiä: haastatteluja, studiolivejä ja kokonaisia lähetyksiä vuosilta 1995–2001.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1717d6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Permanent+Marker&family=VT323&display=swap">
+<style>
+/* Idea: videonauhurin sininen ruutu. Vuodet ovat VHS-nauhoja pinossa, soittolista on nauhan kansipaperi. */
+:root{color-scheme:dark;--blue:#1717d6;--deep:#0c0c74;--tape:#141418;--paper:#fff;--ink:#15154f;--rule:#c9cdf4;--sun:#ffe14a;--rec:#ff4b3e;
+--sans:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;--osd:"VT323","Courier New",monospace;--pen:"Permanent Marker","Comic Sans MS",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--blue);color:#fff;font:400 17px/1.5 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h2{font-size:clamp(28px,5vw,42px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding-inline:16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-block:14px 12px}
+.top h1{font-size:25px;line-height:1.1;font-weight:700}
+.top nav{display:flex;gap:18px;font-size:16px}.top nav a{text-decoration:none;padding-block:10px}.top nav a:hover{text-decoration:underline}
+.deck{display:grid;gap:22px;padding-bottom:36px}
+.tv{background:var(--tape);border-radius:14px 14px 10px 10px;padding:10px 10px 0;box-shadow:0 14px 0 -4px #0a0a4f}
+.screen{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:var(--deep)}
+.screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.idle{position:absolute;inset:0;display:block;text-decoration:none;color:#fff}
+.idle svg{position:absolute;inset:0;width:100%;height:100%}
+.idle::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#00001a38 2px 4px)}
+.osd{position:absolute;z-index:1;font:400 clamp(21px,4.6vw,40px)/1 var(--osd);text-shadow:2px 2px 0 #000}
+.o1{top:5%;left:4%}.o2{top:5%;right:4%}.o3{left:4%;right:4%;bottom:6%}
+.o3 b{display:block;font-weight:400;font-size:1.25em}
+.playing .idle{display:none}
+.now{padding:14px 6px 4px;display:grid;gap:2px}
+.now strong{font-size:21px;line-height:1.2}.now span{color:#c9c9d6}.now small{font-size:15px;color:#a5a5b8}
+.now small a{color:#fff}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0 14px}.keys .go{grid-column:1/-1;order:-1}
+@media(min-width:560px){.keys{grid-template-columns:1fr 1.7fr 1fr 1fr}.keys .go{grid-column:auto;order:0}}
+.keys>*{min-height:48px;display:grid;place-items:center;text-align:center;border-radius:5px;background:#2c2c35;color:#fff;font-weight:600;font-size:16px;text-decoration:none;border-bottom:4px solid #000}
+.keys>*:hover{background:#3b3b47}.keys>*:active{border-bottom-width:1px;translate:0 3px}
+.keys .go{background:var(--rec);color:#1a0300;border-color:#8d1d14;font-weight:700}.keys .go:hover{background:#ff6a5e}
+.hint{padding:0 6px 14px;font-size:15px;color:#c9c9d6}
+.pile h2{font-size:21px;margin-bottom:10px}
+.tapes{display:grid;gap:3px}
+.tape{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:calc(100% - 14px);height:46px;padding:0 12px 0 16px;background:linear-gradient(#2b2b31,#141418 22% 78%,#050507);border-radius:3px;text-align:left;transition:translate .16s}
+.tape:nth-child(even){margin-left:9px}.tape:nth-child(3n){margin-left:4px}
+.tape i{display:block;font:400 17px/32px var(--pen);height:32px;padding:0 10px;color:#1b1b46;background:linear-gradient(90deg,var(--c) 9px,#fff 9px);padding-left:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tape span{font-size:15px;color:#d5d5e2;font-variant-numeric:tabular-nums}
+.tape:hover{translate:4px 0}
+.tape[aria-pressed=true]{translate:14px 0}.tape[aria-pressed=true] i{background:linear-gradient(90deg,var(--c) 9px,var(--sun) 9px)}
+.tape[aria-pressed=true] span{color:var(--sun);font-weight:700}
+@media(min-width:960px){.top{padding-block:20px 16px}.top h1{font-size:32px}.deck{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:34px;align-items:start;padding-bottom:52px}
+.pile h2{font-size:24px}.tape{height:52px}.tape i{line-height:36px;height:36px;font-size:19px}}
+</style>
+<header class="wrap top"><h1>Jyrki-aikakone</h1><nav><a href="#lista">Klipit</a><a href="#vuodesta">Vuodet</a><a href="#lahteet">Lähteet</a></nav></header>
+<main>
+<section class="wrap deck">
+  <div class="tv" id="tv">
+    <div class="screen"><div id="yt"></div>
+      <a class="idle" id="idle" href="#" target="_blank" rel="noopener" aria-label="Toista">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#07073f"/><stop offset="1" stop-color="#4a2a9c"/></linearGradient>
+          <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b0"/><stop offset="1" stop-color="#ff9d5c"/></linearGradient></defs>
+          <path fill="url(#sky)" d="M0 0h640v360H0z"/>
+          <path fill="#16165e" d="M470 40h34v110h-34zM0 112h90v60H0zM548 92h92v80h-92z"/><circle cx="487" cy="64" r="13" fill="#fff3c4"/><path d="M487 64v-9M487 64h7" stroke="#16165e" stroke-width="2.4"/>
+          <path fill="#d9d4ee" d="M0 146h640v20H0zM0 262h640v18H0z"/><path fill="url(#lit)" d="M0 166h640v96H0z"/>
+          <g id="figs" fill="#2a1450"></g><g id="mull" stroke="#3b3570" stroke-width="5"></g>
+          <text x="38" y="138" font-family="Familjen Grotesk,Arial,sans-serif" font-weight="700" font-size="30" letter-spacing="7" fill="#ff5a7d" stroke="#ffc2cf" stroke-width=".6">LASIPALATSI</text>
+          <path fill="#22227a" d="M0 280h640v80H0z"/><g id="crowd" fill="#07072e"></g>
+          <g transform="rotate(-7 498 262)"><path fill="#e7c08c" d="M440 236h120v44H440z"/><text x="500" y="266" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="21" textLength="98" lengthAdjust="spacingAndGlyphs" fill="#1b1b46">MOI ÄITI!</text></g>
+        </svg>
+        <span class="osd o1" id="o1">PLAY &gt;</span><span class="osd o2" id="o2"></span><span class="osd o3" id="o3"></span>
+      </a>
+    </div>
+    <div class="now" id="now" aria-live="polite"></div>
+    <div class="keys"><button id="prev">Edellinen</button><a class="go" id="go" href="#" target="_blank" rel="noopener">Toista</a><button id="next">Seuraava</button><button id="rnd">Arvo</button></div>
+    <p class="hint" id="hint" role="status" hidden></p>
+  </div>
+  <div class="pile"><h2>Valitse nauha</h2><div class="tapes" id="tapes" role="group" aria-label="Vuodet"></div></div>
+</section>
+
+<style>
+.list{background:var(--paper);color:var(--ink);padding-block:38px 44px;color-scheme:light}
+.lh{display:grid;gap:14px;margin-bottom:12px}.lh p{color:#4d4d86}
+.find{display:flex;gap:8px;max-width:460px}
+.find input{flex:1;height:48px;border:2px solid var(--ink);border-radius:4px;background:#fff;padding:0 14px;font-size:17px}
+.find input::placeholder{color:#6a6a98}.find button{padding:0 14px;font-weight:600;text-decoration:underline}
+.ch{display:flex;gap:6px;margin-inline:-16px;padding:4px 16px 14px}
+.ch button{flex:none;min-height:44px;padding:0 14px;border-radius:4px;background:#e8eafc;font-weight:600;font-size:16px;white-space:nowrap}
+.ch button b{font-weight:400;color:#55558e;margin-left:5px}.ch button:hover{background:#d3d7f8}
+.ch button[aria-pressed=true]{background:var(--blue);color:#fff}.ch button[aria-pressed=true] b{color:#fff}
+.rows{border-top:2px solid var(--ink)}
+.rows a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:11px 8px;border-bottom:1px solid var(--rule);text-decoration:none;margin-inline:-8px}
+.rows a:hover{background:#f0f2ff}.rows strong{font-size:18px;line-height:1.3}.rows em{font-style:normal;grid-column:1;overflow-wrap:break-word}
+.rows small{grid-column:1/-1;font-size:15px;color:#55558e}.rows time{font-variant-numeric:tabular-nums;color:#55558e}
+.rows a[aria-current=true]{background:var(--sun)}.rows a[aria-current=true] *{color:var(--ink)}
+.rows .bad strong::after{content:" (vain YouTubessa)";font-weight:400;font-size:15px}
+.more{margin-top:18px;min-height:48px;padding:0 20px;background:var(--ink);color:#fff;border-radius:4px;font-weight:600}
+.none{padding:22px 0}
+@media(min-width:960px){.lh{grid-template-columns:1fr 460px;align-items:end}.ch{flex-wrap:wrap;overflow:visible}
+.rows a{grid-template-columns:150px minmax(0,1.1fr) minmax(0,2fr) 170px 70px;align-items:baseline}.rows em{grid-column:3;grid-row:1}.rows strong{grid-column:2;grid-row:1}.rows time{grid-column:5;grid-row:1;text-align:right}.rows small{display:contents;color:#55558e}.rows small span{color:#55558e}.rows small span:first-child{grid-column:1;grid-row:1}.rows small span:last-child{grid-column:4;grid-row:1}.rows small u{display:none}}
+.rows u{text-decoration:none}
+</style>
+<section class="list" id="lista"><div class="wrap">
+  <div class="lh"><div><h2 id="lt"></h2><p id="lc"></p></div>
+  <form class="find" id="find" role="search"><input id="q" type="search" placeholder="Hae artistia, biisiä tai juontajaa" aria-label="Hae koko arkistosta" autocomplete="off"><button type="reset" id="qx" hidden>Tyhjennä</button></form></div>
+  <div class="ch scroll" id="ch" role="group" aria-label="Kanavat"></div>
+  <div class="rows" id="rows"></div><button class="more" id="more" hidden></button>
+</div></section>
+
+<style>
+.year{background:var(--deep);padding-block:46px 50px}.year .lead{font-size:20px;line-height:1.45;max-width:40em;margin-top:12px}
+.cols{display:grid;gap:32px;margin-top:30px}.cols h3,.dvd h3,.bars h3{font-size:22px;line-height:1.2;margin-bottom:10px}
+.names{line-height:1.95}.names span{white-space:nowrap}.names button{font-weight:600;text-decoration:underline;text-decoration-color:#7f7fe0;text-underline-offset:4px;padding-block:3px}.names button:hover{color:var(--sun)}
+.songs li{padding:7px 0;border-bottom:1px solid #3a3ab4}.songs b{font-weight:600}
+.dvd{margin-top:40px}.dvd p{max-width:42em;color:#d6d6ff;margin-bottom:12px}
+.dvd .songs{columns:1}.dvd .songs li{break-inside:avoid}.dvd .songs a{text-decoration-color:#7f7fe0;text-underline-offset:4px}
+.bars{margin-top:40px;max-width:820px}.bars button{display:grid;grid-template-columns:150px 1fr;gap:12px;width:100%;align-items:center;min-height:44px;text-align:left}
+.bars span{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}.bars span::before{content:"";height:22px;width:calc(var(--w)*.86);background:var(--sun)}.bars button:hover span::before{background:#fff}
+@media(min-width:960px){.cols{grid-template-columns:1.15fr 1.15fr 1fr;gap:48px}.dvd .songs{columns:3;column-gap:40px}}
+</style>
+<section class="year" id="vuodesta"><div class="wrap" id="yr"></div></section>
+</main>
+
+<style>
+footer{background:var(--tape);padding-block:44px 56px}footer .g{display:grid;gap:28px}
+footer h2{font-size:28px;margin-bottom:12px}footer p{max-width:44em;margin-bottom:12px;color:#d9d9e4}footer li{padding:5px 0;color:#d9d9e4}footer a{text-underline-offset:3px;color:#fff}
+@media(min-width:960px){footer .g{grid-template-columns:1.2fr 1fr;gap:64px}}
+</style>
+<footer id="lahteet"><div class="wrap g">
+  <div><h2>Mistä tiedot tulevat</h2>
+  <p>Jyrkiä tehtiin 2 901 lähetystä, ja musiikkivideoita näytettiin noin 4 000 vuodessa. Täydellistä soittolistaa ei löytynyt mistään. Tässä arkistossa on vain se, minkä lähetyksistä voi osoittaa lähteellä: <span id="cov"></span>.</p>
+  <p>Päivät ja vuodet ovat klippien lataajien ilmoittamia. Jos vuosi on päätelty esimerkiksi haastattelussa esitellystä albumista, edessä lukee ”noin”. Päiväämättömät klipit ovat omalla nauhallaan.</p>
+  <p>Tämä on epävirallinen fanisivu. Sillä ei ole yhteyttä MTV:hen, Funny-Filmsiin tai klippien lataajiin. Videot toistuvat YouTubesta lataajien omilta kanavilta.</p></div>
+  <ul><li><a href="https://fi.wikipedia.org/wiki/Jyrki_(televisio-ohjelma)">Wikipedia: Jyrki (televisio-ohjelma)</a></li>
+  <li><a href="https://www.discogs.com/release/6455335">Discogs: Jyrki Lost Tapes Vol 1</a></li>
+  <li><a href="https://www.discogs.com/release/5182973">Discogs: Jyrki Lost Tapes Vol 2</a></li>
+  <li><a href="https://www.discogs.com/release/6462305">Discogs: Jyrki Lost Tapes Vol 3</a></li>
+  <li><a href="https://areena.yle.fi/1-4215002">Yle Areena: Puheen Aamu, vieraina Jyrkin tekijät (ääniohjelma)</a></li>
+  <li><a href="https://mesta.net/jyrki-kirja-kertoo-legendaarisen-ohjelman-tarinan-kattavasti-ja-ketaan-saastamatta-lue-muutama-poiminta/">Mesta.net: Jyrki 1995–2001 -kirjasta</a></li>
+  <li><a href="https://www.imdb.com/title/tt0835042/">IMDb: Jyrki Video Awards 97</a></li>
+  <li><a href="http://tuukkatemonen.com/filmografia/">Tuukka Temosen filmografia</a></li>
+  <li id="chans"></li></ul>
+</div></footer>
+
+<script>
+{
+/* KLIPIT, yksi rivillä: YouTube-tunnus | vuosi | päivä | tyyppi | artisti(t ; eroteltuna) | sisältö | kesto | YouTube-kanava | merkit | aloituskohta sekunteina
+   vuosi: 1996, ~1996 (arvio), 96-97 (kausi) tai ? (ei tiedossa). päivä: 1996-11-22, 1996-07 tai 1996-07:kesä 1996
+   tyyppi: H haastattelu, L live, K lähetys, V musiikkivideo, F festari, P gaala, J insertti, M mainos, E elokuvat, I Intimate & Interactive
+   merkit: u ulkomainen, m metalli, h hiphop */
+const RAW=String.raw`
+a1qsgiuNCQk|1995|1995-09-01|K|Jyrki|Ensimmäinen lähetys, pätkiä. Mukana Veikko Lavi ja Waltari|2:34|Juha Kartano
+8YSYtcQnHnk|1995|1995-08-31|H|Green Day|Haastattelu päivää ennen ensimmäistä lähetystä, kyselemässä Katja Ståhl ja Pizza Pekkarinen|4:55|Mika O.|u
+SUm4GqJG5Mg|1995|1995-11-30|H|Absoluuttinen Nollapiste|Haastattelu|3:13|PAL60hz
+DGYPEbfFuRg|1995||L|Hausmylly|Ikävä lokakuu|3:52|betterguns
+0ltsgYBohrY|~1995||H|Black Sabbath|Haastattelu Tony Martinin ajalta|2:01|Jarkko Lunnas Clips|um
+GO-NOw6fwfA|1996||J|Mikko Silvennoinen|Alkujuonto|0:46|Viihdekonserni
+OxBDkEvcexE|1996|1996-02-15|J|Pizza Pekkarinen|Jyrkin uutiset|1:30|Viihdekonserni
+DkkSeMCfAWI|1996|1996-02|H|Take That -fanit|Haastattelu päivä bändin hajoamisen jälkeen|2:09|Patsy Stone
+RC5nHRdm6Nc|~1996||E|Jyrki Goes Movies|Jumanji, Johnny Mnemonic ja Kauas pilvet karkaavat. Haastattelussa Keanu Reeves ja Richard Gere|14:46|Viihdekonserni|u
+bkd_iFEVCVY|1996|1996-06-13|HL|Nylon Beat|Haastattelu ja Rakastuin mä looseriin, kyselemässä Minna O|5:10|MusaCorner
+HN_v8XUpmLQ|1996|1996-07:kesä 1996|KF|Jyrki|Lähetys Vaasan Rantarockista mainoskatkoineen|42:18|MAXELL M180 MEGA POWER TAPE
+K_03Met0n5U|1996|1996-07|H|Bon Jovi|Haastattelu Helsingissä|5:02|wsivo9|u
+fVN5lMZlTxU|1996|1996-08-20|L|Greenhouse AC|Mr. Glue Won't Turn Blue|3:33|jAri Up
+Ed9bengVWVQ|1996|1996-09-06|HF|Iggy Pop|Jyrki Spotlight: haastattelu ja Provinssirockin liveä|9:07|jeyem archives|u
+MykztIN2Uvo|1996|1996-10-19|L|CMX|Discoinferno|3:04|Juha
+lcc7FpQkyb8|1996|1996-11-18|H|HIM|Bändin esittelyinsertti|1:12|RetroVideot
+sHJZhw6Q4qU|1996|1996-11-21|H|Type O Negative|Haastattelussa Peter Steele ja Kenny Hickey|8:27|LDMI2022|um
+5MS3MZFfmww|1996|1996-11-22|H|HIM|Ville Valon haastattelu|4:26|RetroVideot
+Z-_a2mDUJQ0|1996|1996-12-10|L|HIM|Wicked Game|4:09|catherinelheathcliff
+TdlMZCQpKYA|1996||L|Apulanta|Anna mulle piiskaa|3:14|Iaaso
+xc0FNydMBw0|1996||H|Apulanta|Haastattelu|4:52|Iaaso
+PLNR8HVzTME|1996||L|Amorphis|My Kantele, akustisena|6:15|Jonspa|m
+I9F5Vy97YBQ|1996||H|Amorphis|Haastattelu|5:11|Jonspa|m
+0V-a1bl_yw4|1996||H|The 69 Eyes|Haastattelu, vieraana myös Claude|2:38|Jon Heikkinen
+9m0ChGmY7EM|1996||L|Klamydia|She's Got the Jack|2:21|Matapoliisit15
+BSNvYHij2UU|1996||L|Popeda|Kersantti Karoliina|3:08|Iaaso
+foiEW_34lN0|1996||H|Metallica|Lars Ulrich Helsingissä|11:10|Evil_Kurki|um
+Hy8yd66Lu80|~1996||H|Bruce Dickinson|Haastattelu Skunkworks-albumista|5:25|Jarkko Lunnas Clips|um
+K_HJnE5Wo9c|96-97||L|The Rasmus|Kola|3:33|RetroVideot
+cgUgBsKnb5k|96-97||H|The Rasmus|Haastattelu|2:32|RetroVideot
+pjCbimf0ARo|96-97||L|The Rasmus|Funky Jam|2:20|Thathy Albiter
+VjSTrmE3o-Y|96-97||L|Ultra Bra|Nainen joka elää vapaaherran elämää|2:57|RetroVideot
+1OlPBq_sS3M|96-97||L|Aki Sirkesalo|Seksuaalista häirintää|3:43|RetroVideot
+XBlC-YMMzwY|96-97||H|Aki Sirkesalo|Haastattelu|5:10|RetroVideot
+ktRZqFODN4U|96-97||L|Tommi Liimatta|Ymmärrettiin, ettei kukaan istu omalla paikallaan tänään|3:28|RetroVideot
+P6H9lhoLBKo|96-97||H|Tommi Liimatta|Haastattelu|5:26|RetroVideot
+jtx38nI8iP8|96-97||H|Lemonator|Haastattelu|3:07|RetroVideot
+E_HL2xNjpV8|96-97||L|Lemonator|Over Now|1:48|RetroVideot
+GGhMMRUzBME|96-97||L|7. Taivas|Maailma kuulee|3:25|RetroVideot
+j686vWwCQGg|96-97||L|Supperheads|Candidate|2:26|RetroVideot
+w7CGPz9d0CQ|96-97||H|Supperheads|Haastattelu|4:35|RetroVideot
+Q_u4ViOfhW8|96-97||L|Juustopäät|Voit sä lopettaa|2:58|RetroVideot
+PfqiazUTPBY|96-97||L|CMX|Vallat ja väet|4:01|RetroVideot
+YvwQ8xPE8H0|96-97||L|Frogley|Katujen kuningatar|3:54|RetroVideot
+n28LR-IPFog|96-97||L|Aikakone|Neiti Groove|3:53|RetroVideot
+PRJADrs8-_w|96-97||L|Zen Café|Sella|2:19|RetroVideot
+vVxp7IN-WQM|96-97||L|Zen Café|Lauantai|2:48|RetroVideot
+2ugNeuYMzRU|96-97||L|Egotrippi|Unihiekkaa|4:03|RetroVideot
+DrJ9bI2Xkug|96-97||L|Kauko Röyhkä|Kanerva|4:12|RetroVideot
+-OiXp4kLZN4|96-97||L|Pekka ja Susi|Tähtilaulu|3:13|RetroVideot
+A-NO4DII3bU|96-97||L|Kyyria|P.O.E.|4:20|RetroVideot|m
+h18GTth54Tc|96-97||L|Suburban Tribe|First Spring Day|3:59|RetroVideot
+ZUK4L3RUD9c|96-97||L|Waltari|Far Away|4:55|Jarkko Lunnas Clips
+JQYO1HIQoN0|96-97||L|Apulanta|Dig Up Her Bones|2:30|RetroVideot
+asWM1LszJ-I|96-97||L|Apulanta|Mato|2:07|HerkkutattiJoe
+X7r_aCtfJzg|96-97||H|Teja Kotilainen|Tuottajan haastattelu|2:01|RetroVideot
+aGvU_V90gGA|1997|1997-01-10|H|CMX|Haastattelu|1:45|RetroVideot
+boO4mVBlEWg|1997|1997-01-24|H|Egotrippi|Haastattelu|3:59|RetroVideot
+6vKYX77UHSE|1997|1997-03-26|H|Kyyria|Haastattelu|2:14|RetroVideot|m
+aBqt6LboaAM|1997||P|Nylon Beat|Satasen laina palkitaan parhaana kotimaisena dancevideona, Jyrki Video Awards|0:57|MusaCorner
+xZxvviB-XIU|1997|1997-04:kevät 1997|H|Nylon Beat|Kultalevyt Satasen laina -albumista, jakajana Minna O|4:52|MusaCorner
+AbTV9AsOQxU|1997||H|Nylon Beat|Jyrki I.D. -haastattelu|3:20|russukka84
+sJvEMlXSCwA|1997|1997-05-21|H|CRY|Haastattelu|4:45|ronniefilm
+N2UeNEp1H04|1997|1997-05-30|H|Kotiteollisuus|Bändin esittelyinsertti|1:51|RetroVideot
+cMPvEz9BAUg|1997|1997-06-09|H|Apulanta|Haastattelu|4:00|RetroVideot
+cN_Bisd8-e4|1997|1997-08|H|Doom Club|Mr A ja DJ Pietari Helsingin klubeista|5:24|petteriTfin
+rxFD46hDywc|1997||H|The Rasmus|Katuhaastattelu, osa 1|1:56|kt171
+uTN3rA5VAHE|1997||H|The Rasmus|Katuhaastattelu, osa 2|6:01|kt171
+N4V1q0JwRnk|1997||H|Mr. President|Haastattelijana Joonas Hytönen|4:19|Moontopaz|u
+_TLE3AscdpA|1997||L|Mascara|Erittäin hyvä (ellei täydellinen)|3:09|Moontopaz
+PbY8XyqNcQI|1997||L|Mascara|Ikävänkokoinen mies|3:30|Moontopaz
+2EtSUxFZVeU|1997||H|Mascara|Haastattelu|3:10|Moontopaz
+uuTylxf5RKc|1997||H|Mascara|Haastattelu kilpailun voittajan kanssa|2:16|Moontopaz
+U1Q4S9X_Ogs|1997||L|XL5|Jäätä ja tulta|3:15|Moontopaz
+QkY-b5GrgWE|1997||L|XL5|Tää on mun kotini|3:37|Moontopaz
+A9ZYe9wSTMY|1997||H|Aikakone|Vera ja Maki haastattelussa|2:58|Moontopaz
+fVZ7fOjdV4c|1997||L|HIM|For You, akustisena|4:03|Maltushka
+ewJO7gIluOE|1997||PL|The Rasmus|Sophia, Jyrki Video Awards|2:41|patkajape
+_28-nXtItII|1997||PL|Apulanta|Paha paha asia, Jyrki Video Awards|2:44|Taneli Kejonen
+Ebeslnwoq_0|1997||L|YUP|Tuuliajolla|3:36|Taneli Kejonen
+QrfpGa6rxzM|1997||L|CMX|Aura|3:30|Taneli Kejonen
+9TTWE5_wQgY|1997||L|Juustopäät|Joki|2:40|patkajape
+hskHToOBL8Q|1997||LH|Tehosekoitin|C'mon Baby Yeah ja haastattelu|5:49|patkajape
+fVBMTyMUflc|1997|1997-11-28|LH|The Crash|Fidelity ja haastattelu|8:44|Herra Doge
+tR3cjYBMvp4|1997||LI|Waltari|Intimate & Interactive: Far Away, Atmosfear, So Fine ja muita|37:06|fragaaja
+oPVe2G6G6P4|1997||LHI|Yö|Intimate & Interactive: Särkynyt enkeli, Ihmisen poika, Tia-Maria ja muita|56:00|Jari Viitaniemi
+kjLWD1FOWHU|1997||K|Jyrki Electric Circus|Tanssimusiikin erikoislähetys|45:55|Jokkepappa
+uKD_dqR4aPw|1997||H|Marco Hietala|Haastattelu Tarotin Warhead-sinkusta|2:40|Jarkko Lunnas Clips|m
+qe-0ngV25Fg|~1997||H|Dream Theater|Haastattelu Falling Into Infinity -albumista|5:12|Jarkko Lunnas Clips|um
+3NgTnqFc2s0|97-98||J|Nylon Beat|Jonna ja Erin testaavat piilolinssejä|3:46|russukka84
+L7zpVQvNq5E|97-98||LH|Tarot|Crawlspace ja haastattelu|9:12|Jarkko Lunnas Clips|m
+UyHCfD6TWq8|1998|1998-01-08|LH|HIM|Your Sweet 666 ja haastattelu|8:55|patkajape
+lrNJQ30k9HQ|1998|1998-03|J|Depeche Mode|Jyrki Spotlight: kaksiosaisen erikoisen alkujuonnot, juontajina Minna O ja Joonas Hytönen|4:12|juutuupaaja|u
+3iMI5pddw1Q|1998|1998-03|LH|Pelle Miljoona & Rockers|Myrskytuuli Jane ja haastattelu|4:12|Petri Siromaa
+QQzRnY3dV2A|1998|1998-05|LHI|J. Karjalainen Electric Sauna|Intimate & Interactive: Villejä lupiineja, Sekaisin, Sankarit ja muita|54:23|Petri Siromaa
+gbf4ZJUVxJ8|1998|1998-05-20|H|Nightwish|Haastattelussa Tuomas Holopainen ja Tarja Turunen|4:49|Jamppafix|m
+SIO3ZOZhJC0|1998|1998-07-24|H|Run-D.M.C.|Lehdistötilaisuus Vanhalla, kyselemässä Joonas Hytönen|4:39|Viihdekonserni|uh
+lV32amwyAvg|1998|1998-10-20|LHI|Stratovarius|Intimate & Interactive kokonaan. Jyrki-osuus alkaa kohdasta 16:56|1:29:38|Oslam Phoenix|m|1016
+Rkm83huBJcc|1998|1998-10-26|H|Manic Street Preachers|Haastattelu|5:10|MSPpedia|u
+OZpr_KMwBak|1998||L|Stratovarius|Speed of Light|3:27|Stratovarius Official|m
+vm_MAu-oWgU|1998||L|Stratovarius|Black Diamond|5:54|Stratovarius Official|m
+OglyulIr1jU|1998||HV|Stratovarius|Visions-albumin kultalevy ja video The Kiss of Judas|10:23|Evil_Kurki|m
+St0JfDYvCv8|1998||LH|Tehosekoitin|Livenä ja haastattelussa|21:10|patkajape
+ydApNzg3eFg|1998||L|Absoluuttinen Nollapiste|Silti|3:04|Taneli Kejonen
+D_eMVhOEzLA|1998||LH|Apulanta|Lupasit mulle ja haastattelu|9:25|patkajape
+8V5eiQtDJNw|1998|1998-07:kesä 1998|H|Apulanta|Studiossa kesällä 1998|13:23|patkajape
+KIl7TzDNF7I|1998||H|Apulanta|Sipe ja Mandy haastattelussa|4:06|patkajape
+EM1hDt5OBi8|1998||H|Apulanta|Toni, Sipe ja Pasi Kostiainen kertovat Maalin alta -kirjasta|9:03|patkajape
+T-kwCjPuykI|1998||J|Apulanta|Bändi Pyhällä|2:17|patkajape
+SnNqBVEUAmk|1998||J|Apulanta|Kiertuepäiväkirja, osat 1–6|38:24|patkajape
+nZRuXVJo6a0|1998||F|Apulanta|Rantarock-dokumentti, ohjaus Tuukka Temonen|32:52|Viihdekonserni
+cGUtgEg8-SU|1998||FL|Apulanta|Mitä kuuluu, Rantarock|2:38|Taneli Kejonen
+NuUpJ1kAAhQ|1998||PL|Apulanta|Kohuttu nakushow, Jyrki Hit Challenge|5:26|patkajape
+7D06fD5yZxU|1998||H|HIM|Ville Valon haastattelu, englanninkielinen tekstitys|4:48|patkajape
+Zk4XLlu1juM|1998||L|Innpeach|Something Must Give|2:52|Taneli Kejonen
+_tFd350UZ3M|1998||H|Innpeach|Haastattelu|6:17|patkajape
+-5VlQIoU_g8|1998||H|Björk|Haastattelu kielestä ja musiikista|6:32|Viihdekonserni|u
+STAsxNiTwYs|1998||H|Afterworld|Haastattelu|7:20|Afterworldofficial|m
+P3b77pRKb3o|1998||H|Aikakone|Sani ja Maki haastattelussa|4:14|Moontopaz
+V94rYi7H1iM|1998||H|XL5|Haastattelu|5:52|Moontopaz
+v0PjoZqV1sQ|1998||PL|Nylon Beat|Viimeinen, Jyrki Video Awards|3:47|russukka84
+aCLRwHLCQM8|1998||LHV|Larharyhmä|Kulkuset, Paska jätkä ja haastattelu|11:12|Evil_Kurki
+5H1lpns6-l4|1998||HV|Sentenced|Sami Lopakan puhelinhaastattelu ja video Noose|5:34|Evil_Kurki|m
+wWxn1UWOJIA|~1998||H|Tarot|Marco Hietalan haastattelu|4:02|Jarkko Lunnas Clips|m
+A-N7bCKk1So|~1998||H|Helloween|Haastattelu Better Than Raw -albumista|6:57|Jarkko Lunnas Clips|um
+T_NVkjwq3lI|~1998||H|Bruce Dickinson|Haastattelu The Chemical Wedding -albumista|4:15|Jarkko Lunnas Clips|um
+GrKxi_LXWws|1998||HF|Slayer|Haastattelu Nummirockissa|5:21|Jarkko Lunnas Clips|um
+GHXvylBrAWA|1998||HF|Sleepy Sleepers|Haastattelu Nummirockissa|3:22|Jarkko Lunnas Clips
+rO_q8sRsvJ4|1998||H|Dirty Deeds|Haastattelu Helsingissä|4:40|Jarkko Lunnas Clips|um
+Dk6xJoMdiZ4|1998||H|Vesku|Vesku Jyrkissä, osa 2|3:55|PerusUrpo
+NkW6R538J2s|1998||M|Mainoskatko|Jyrkin mainoskatko vuodelta 1998|2:42|Vanhoja-mainoskatkoja
+wRHLY1SXGCA|1999|1999-08-20|K|Jyrki|Perjantain lähetys lähes kokonaan|1:05:27|JayJayLethoExtra
+fXtbvKrRH1Y|1999|1999-02|H|KISS|Haastattelut ennen Hartwall Areenan keikkaa 26.2.|4:54|zakke72|um
+t6jj9d6UbYI|1999|1999-08:loppukesä 1999|H|Dingo|Heta Hyttisen piinapenkissä|5:40|MyrkkyTube
+raISYQMEiPE|1999|1999-09|LH|Neljä Ruusua|Hunningolla, akustisena, ja haastattelu|9:17|Petri Siromaa
+cXoVAJANmtw|1999||LH|Ultra Bra|Koko vierailu: Jäätelöauto, Sankaritar, Sinä lähdit pois ja kymmenen muuta|1:47:43|Matapoliisit18
+SUZq4GhQMJc|1999||LH|HIM|Join Me, Death Is in Love with Us ja haastatteluja|19:27|patkajape
+iRBJfuPqbb8|1999||H|HIM|Haastattelu, englanninkielinen tekstitys|6:43|patkajape
+BHx7l76b86M|1999||H|HIM|Ville Valon haastattelu, englanninkielinen tekstitys|5:07|patkajape
+NVu6HBTubf0|1999||H|HIM|Haastattelussa Ville Valo ja Gas Lipstick|9:12|Evil_Kurki
+EMouzbmFMSk|1999||PL|HIM|Join Me, Jyrki Video Awards|3:35|patkajape
+uvU7v6LT9BU|1999||PL|Tehosekoitin|Valonkantaja, Jyrki Video Awards|4:26|patkajape
+1hfrMKPziIc|1999||H|Tehosekoitin|Haastattelu Freak Out! -albumista|8:36|patkajape
+p72-AKD1F9Y|1999||L|Apulanta|Käännä se pois, akustisena|2:58|patkajape
+aL9k7jstQyk|1999||H|Children of Bodom|Haastattelu, englanninkielinen tekstitys|6:30|patkajape|m
+yNMnDnQb7oo|1999||H|Children of Bodom|Toinen vierailu, englanninkielinen tekstitys|5:44|patkajape|m
+UMu8ag8q8NQ|1999||HV|Children of Bodom|Puhelinhaastattelu ja video Silent Night, Bodom Night|6:06|Evil_Kurki|m
+eOQVu48MGcI|1999||HV|Children of Bodom|Haastattelu ja video Downfall|9:57|Evil_Kurki|m
+Ofeq1HZR80E|1999||H|Children of Bodom|Haastattelussa Alexi Laiho ja Alexander Kuoppala|4:23|Evil_Kurki|m
+XI3KZ9TfEsE|1999||LH|Stratovarius|The Kiss of Judas ja Timo Kotipellon haastattelu|10:30|Evil_Kurki|m
+drY21ZzOcOI|1999||LH|Stratovarius|Black Diamond, kaksi haastattelua ja terveiset Motörheadille|11:47|Evil_Kurki|m
+LdHScjawl3c|1999||H|Timo Tolkki|Haastattelu, englanninkielinen tekstitys|8:52|patkajape|m
+XqhLU07VP4w|1999||H|Sentenced|Haastattelu|8:00|patkajape|m
+3r3kyLOuxWo|1999||HV|Sentenced|Sami Kukkohovi, liveä Tavastialta ja video The Suicider|11:29|Evil_Kurki|m
+g42w4nmEaRU|1999||LHV|Hybrid Children|Down for Evermore, Eastside Outsider ja haastattelu|13:17|Evil_Kurki
+acXNknZVQpQ|1999||L|Let Me Dream|The Maze|4:00|Evil_Kurki|m
+cajQjm4AnU0|1999||H|Metallica|Lars Ulrich kertoo S&M-albumista|4:46|Evil_Kurki|um
+1HILYXnNdSo|1999||H|Megadeth|Haastattelu Helsingissä, osa 1|4:35|Evil_Kurki|um
+Ca_sLiSCe9s|1999||H|Megadeth|Haastattelu Helsingissä, osa 2|4:08|Evil_Kurki|um
+q9Q1VJXNCwk|1999||H|Manowar|Haastattelu Monsters of the Millennium -kiertueella|4:46|Jarkko Lunnas Clips|um
+yYePhuE6kh8|1999||H|Iron Maiden|Haastattelu Helsingin jäähallissa|4:29|Jarkko Lunnas Clips|um
+6r87a9Gvf8A|1999||HV|Dimmu Borgir|Astennu ja Silenoz, liveä Lepakosta ja video Mourning Palace|9:58|Evil_Kurki|um
+7s5ltMsJgH8|1999||H|Marty Friedman|Haastattelu kitaraklinikalla Helsingissä|2:10|Evil_Kurki|um
+2wRO3jDqqh0|1999||H|Stone|Haastattelussa Janne Joutsenniemi ja Roope Latvala|4:31|Evil_Kurki|m
+5YoAA8-NVgE|1999||H|Roope Latvala|Kuuden kielen maistereita|10:13|Evil_Kurki|m
+XjGvDP0iFuc|1999||J|Suomi Finland Perkele|Metallilehden palkintojenjako|6:19|Evil_Kurki|m
+h8J1l2eP5Yc|1999||L|Sara|Seuraa|3:07|sssssami
+NZfVGPWmKz0|1999||L|YUP|Lihavia luurankoja|3:51|patkajape
+5pLNHc4DPRw|1999||LH|Tyrävyö|Live ja haastattelu, mukana Jimi Pääkallo|12:00|patkajape
+SFsnUbSK3Es|1999||L|Don Huonot|Suojelusenkeli|5:37|patkajape
+kDz9UoPE_z4|1999||LH|Minerva|Live ja haastattelu|15:31|patkajape
+_e0ij9amNSk|1999||LH|Nollaseiska|Live ja haastattelu|11:24|patkajape
+W8YwioxDHVA|1999||H|Nollaseiska|Haastattelu|9:08|patkajape
+fxTVXx7pWI8|1999||H|Lehtivihreät|Haastattelu|4:08|patkajape
+yVX0739xwPM|1999||L|Angel Lust|Drugs Kill|3:42|patkajape
+tZrKhRk3pvI|1999||F|Festariraportti|Ankkarock 1999|9:59|patkajape
+uR1v4l_2q7c|1999||L|Nylon Beat|Kuumalle hiekalle|3:47|Ranen kyldyyrikanava1
+KCOaHYNefSQ|1999||HL|Nylon Beat|Hyväntekeväisyysfillarit ja Mies livenä Rantarockista|7:49|Viihdekonserni
+_54owlal4vA|1999||H|Nylon Beat|Pikahaastattelu, kyselemässä Molli-Olli|0:31|Moontopaz
+KfXaYrvBTGA|1999||H|Aikakone|Tuplaplatinaa Anna mun bailaa -sinkusta|5:22|Moontopaz
+fzrDoxcCtGs|1999||HL|Aikakone|Platinaa Maa-albumista ja Matkustanut oon vuodelta 1995|11:33|Moontopaz
+bci-UeS6q0g|1999||J|XL5|Bändin lyhyt historiikki|6:56|Moontopaz
+ehFGOl4DIxY|1999||H|James the Beaver|Haastattelu|5:45|Moontopaz
+UQ7HtGuk5sk|1999||J|Minä Jyrkinä|Hae päiväksi juontajaksi|1:15|Moontopaz
+AZx7I_BZpd4|1999||J|Molli-Olli|Tulevat uutiset|0:32|Moontopaz
+82XO9YlQlWc|~1999||KHV|Jyrki|Lähetys, jossa Nylon Beat, Blurin Graham Coxon, Placebo ja Apulannan rockdokumentti|1:13:59|Viihdekonserni|u
+l8MGjVS5Ya4|2000|2000-06-11|H|Nylon Beat|Haastattelijana Heta Hyttinen|5:58|Zonjaz
+AlgOV5WDREQ|2000|2000-07:kesä 2000|H|Apulanta|Haastattelu Amerika-videon julkistuksessa|4:24|killerninjasnet
+2r6vc9siPOw|2000|2000-09-01|PL|Apulanta|Mitä kuuluu, Jyrki Video Awards|4:53|MrLiikeri
+bi6_dLGLC08|2000|2000-09-01|PL|Darude|Sandstorm, Jyrki Video Awards|3:43|Matapoliisit22
+vAlUT6evvxE|2000|2000-10|L|Neljä Ruusua|Akustinen live: Sun täytyy mennä, Olen niin pop, Yön yksinäinen, Hunningolla|15:21|Petri Siromaa
+LmdgklNPTxM|2000|2000-11-17|HV|Nightwish|Tarja Turunen ja Tuomas Holopainen, video The Kinslayer|7:41|Evil_Kurki|m
+5DbkjXj1gTc|2000||LH|Cliché|Live ja haastattelu|25:09|patkajape
+HMDC_Xp3nY0|2000||H|The 69 Eyes|Haastattelu|8:49|patkajape
+WEZvEGhIhXU|2000||H|HIM|Ville Valon haastattelu, englanninkielinen tekstitys|4:20|patkajape
+RRdTDjbWGyI|2000||LH|Apulanta|Live ja haastattelu|13:01|patkajape
+u8GTXwyRCaQ|2000||LH|Apulanta|Akustinen live ja haastattelu|9:01|patkajape
+nSogDb0ibbM|2000||H|Apulanta; Tyrävyö|Yhteishaastattelu|7:10|patkajape
+TvnfM7GpyOM|2000||H|Tyrävyö|Haastattelu|4:31|patkajape
+wqB6Fw_J-kQ|2000||L|Tyrävyö|Helmiä|4:11|OG Papparainen
+l1jYCji9PFc|2000||L|Ville Leinonen & Valumo|Tähtityttö|3:58|patkajape
+5LS9ROo3MwI|2000||L|Lehtivihreät|Kulmilla|3:35|patkajape
+Bth8iOYcMiQ|2000||LH|Innpeach|Live ja haastattelu|11:15|patkajape
+t18mXv9EQR8|2000||H|Don Huonot|Haastattelu|5:58|patkajape
+wU1tAe2qt6M|2000||H|CMX|Haastattelu|7:59|patkajape
+G3rZBbviKjU|2000||L|Ultra Bra|Kuiskaus|1:49|MikNik 83
+anjQ-sbHLzI|2000||H|Nylon Beat|Haastattelu Demo-albumista|5:59|Moontopaz
+yjMTszsO_Jw|2000||H|Nylon Beat|Platinaa Demo-albumista ja haastattelu|6:21|Moontopaz
+MS_2X5p1Tz8|2000||J|Jyrki|Peliarvostelut, äänikorttivertailu ja Assembly 2000|15:56|ski's random videos
+5cDX3_2YDCI|2000||L|Sentenced|Home in Despair|4:15|Matapoliisit26|m
+rPTjqHpqwrQ|2000||L|Sentenced|No More Beating as One|3:56|Matapoliisit26|m
+O484rZyQIag|2000||LH|Warmen|The Evil That Warmen Do ja haastattelu|10:06|Evil_Kurki|m
+8IP-4yFq7MQ|~2000||L|Warmen|Fire Within|3:17|Jarkko Lunnas Clips|m
+F_Hv0a7Rp7Y|2000||LH|Lullacry|Sweet Desire ja haastattelu|8:40|Evil_Kurki|m
+kOCjWIeU29A|2000||L|Lullacry|All for Nothing|5:02|Evil_Kurki|m
+6vAQSU7BI5w|2000||L|Conquest|Heat of the Flame|4:01|Evil_Kurki|m
+_RFqvR9Bvbc|~2000||L|Conquest|Heal My Soul|6:13|Jarkko Lunnas Clips|m
+kwAtx89zejw|~2000||H|Conquest|Haastattelu|4:32|Jarkko Lunnas Clips|m
+FiDJuTE0Edg|2000||H|Stratovarius|Tolkki, Kotipelto ja Kainulainen haastattelussa|4:46|Evil_Kurki|m
+UPYLQPxcRhU|2000||H|Stratovarius|Jörg Michael ja Jens Johansson haastattelussa|4:52|Evil_Kurki|m
+pmRxaoaRbKI|2000||H|The Black League|Winter Winds Sing ja haastattelu|8:11|Evil_Kurki|m
+UAhjSUgccgs|2000||H|Cradle of Filth|Haastattelussa Dani Filth ja Adrian Erlandsson|5:08|Evil_Kurki|um
+ddBLenOsEYU|2000||H|Dream Theater|John Petruccin haastattelu Helsingissä|4:53|Evil_Kurki|um
+2qEJWeTucDY|2000||H|Deep Purple|Haastattelu Helsingissä|9:58|Evil_Kurki|um
+gk3VUZxL7Ng|2000||H|Godsmack|Haastattelu Helsingissä|4:37|Jarkko Lunnas Clips|um
+VAaUSJrvyIs|2000||HV|Children of Bodom|Haastattelu ja video Everytime I Die|8:50|Evil_Kurki|m
+hzaZeuNG3mM|2000||HV|Gandalf|Kimmo Aroluoma ja Nalle Österman, video Morning Sun|7:39|Evil_Kurki|m
+98v-n8HfL0c|2000||HV|Sinergy|Kimberly Goss ja Marco Hietala, video Midnight Madness|8:44|Evil_Kurki|m
+wXWNlk5v1e8|2000||HV|Afterworld|Haastattelu ja video Promises|9:19|Evil_Kurki|m
+iYlh8f8gqjw|2000||H|Sonata Arctica|Tony Kakon haastattelu|4:11|Evil_Kurki|m
+QaoI_I2G9Ko|2000||J|Amorphis|Am Universum -albumin teko|6:09|Evil_Kurki|m
+SvklSO2fuTc|2000||J|Suomi Finland Perkele|Metallilehden vuoden 1999 palkinnot|2:10|Evil_Kurki|m
+N3DgBR1q6jI|~2000||H|Helloween|Haastattelu The Dark Ride -albumista|6:28|Jarkko Lunnas Clips|um
+CIvALg1pvyQ|~2000||PL|Nylon Beat|Syntinen, Jyrki Video Awards|4:15|Zonjaz
+Rdeigtu0VDo|~2000||L|Toni Wirtanen|Heinillä härkien kaukalon|2:40|Moontopaz
+e_DBlxMqqHQ|~2000||L|Petra (Tiktak)|Tulkoon joulu|5:10|Moontopaz
+3xUx5v-AzDU|~2000||HV|Brainstorm|Haastattelu ja video Under My Wing|5:23|Viihdekonserni|u
+SVw3M7G95vs|~2000||H|Tavastia 30 vuotta|Äänessä Martti Syrjä, Jussi Lampi, Toni Wirtanen ja muita|6:04|Viihdekonserni
+iFYaLdmABOQ|~2000||L|Cliché|Why Is It So Beautiful|3:31|Viihdekonserni
+sRb37rkq7AE|~2000||L|Cliché|Even You|3:19|Viihdekonserni
+1CNN07t5oxM|~2000||L|Cliché|Twilight|6:00|Viihdekonserni
+rk737T7TxLQ|2001|2001-01|H|Lemonator|Lasse ja Ripa haastattelussa, välissä Headlights vuodelta 1998|12:39|AIiskola
+4T0MfpwNotI|2001|2001-01|HV|Flegmaatikot|Haastattelu ja video Hallitse ja hajoita|10:19|Viedään bäkkii|h
+2aSaj2jt4D8|2001|2001-02-05|L|Ezkimo|Salainen agentti 998|3:39|Viedään bäkkii|h
+w03QCJhYsnU|2001|2001-02-05|H|Ezkimo; Joniveli|Haastattelu|3:53|Viedään bäkkii|h
+AI9LOz7B0sw|2001|2001-02-05|H|Ritarikunta|Haastattelu|6:02|Viedään bäkkii|h
+MjQ5rTcN1R0|2001|2001-02-05|L|Kwan|Microphoneaye|3:29|Viedään bäkkii|h
+Df7uanYQkdQ|2001|2001-02-05|L|Kwan|K.W.A.N.|3:53|Viedään bäkkii|h
+ZL2xTcXu0YQ|2001|2001-02-05|H|Kwan|Haastattelu|7:19|Viedään bäkkii|h
+a64iJSR8qjY|2001|2001-02-05|H|Yor123; Jani Tolin|Asiaa graffiteista|5:01|Viedään bäkkii|h
+xnJJGlDS7-o|2001|2001-03-29|L|Paleface|Back to Square One|4:28|Viedään bäkkii|h
+LKMD5AE-JMk|2001|2001-03-29|L|Paleface|Keep Hope a Lie|5:41|Viedään bäkkii|h
+ZE6J9KnTqwM|2001|2001-03-29|L|Paleface|Maximize the Prophet|3:18|Viedään bäkkii|h
+IOjzwjBeCpQ|2001|2001-03-29|H|Paleface|Haastattelu|9:09|Viedään bäkkii|h
+_HhyTmR6MME|2001|2001-03-29|L|Tommy Lindgren; Elastinen|Open mic|2:55|Viedään bäkkii|h
+t8HzJcr01ec|2001|2001-03-29|L|Elastinen; Paleface|Open micin finaali|4:04|Viedään bäkkii|h
+_-UTRCl7VpU|2001|2001-03-29|H|Skillsters|Haastattelu|3:25|Viedään bäkkii|h
+CuY6DmzM98k|2001|2001-03-29|H|Seremoniamestari|Haastattelu|7:03|Viedään bäkkii|h
+3Kmy8SCl-lw|2001|2001-04:kevät 2001|H|MattiP|Haastattelu|6:42|Viedään bäkkii|h
+U9R6CNlv3IU|2001|2001-04|L|Tulenkantajat|Rollofunk|3:47|Viedään bäkkii|h
+TRtt0dcHlPc|2001|2001-04|L|Tulenkantajat|Hyvät naiset ja herrat|3:45|Viedään bäkkii|h
+H0rTAQsXoRg|2001|2001-04|H|Tulenkantajat|Haastattelussa Hannibal, Soppa ja Make|6:07|Viedään bäkkii|h
+ZJm1zBoFnxM|2001|2001-04|H|Kapasiteettiyksikkö|Mukana Levillä|10:01|Viedään bäkkii|h
+9b34GE54O_A|2001|2001-06-17|H|Manic Street Preachers|Haastattelu|1:13|MSPpedia|u
+D2xK9ErpB-s|2001|2001-07:kesä 2001|H|Avain|Haastattelu|5:00|Viedään bäkkii|h
+TiAkmwEdBhQ|2001|2001-07:kesä 2001|H|Ritarikunta|Haastattelussa Chydenius, Hopee ja Jesus|3:20|Viedään bäkkii|h
+fk86lKS09zc|2001|2001-08-10|LH|HIM|Your Sweet 666, Heartache Every Moment, In Joy and Sorrow, Right Here in My Arms|23:30|Heartarchive
+EoxzFzJgugw|2001|2001-09-07|PL|Kwan|Late ja Microphoneaye, Jyrki Video Awards|4:33|Viedään bäkkii|h
+usCFyqM2gKY|2001|2001-09-07|PL|KMA|Julma maailma, Jyrki Video Awards|3:34|Viedään bäkkii|h
+qMy3xpHdJoM|2001|2001-09|H|Avain|Haastattelu Punainen tiili -albumista|6:20|Viedään bäkkii|h
+E52E9v2IUsw|2001|2001-09|L|Avain|Ysist viiteen|3:24|Viedään bäkkii|h
+YyXp_7mKsrA|2001|2001-09|L|Avain|Roihuvuori|2:55|Viedään bäkkii|h
+WiqiXyyDYdU|2001|2001-10:syksy 2001|H|Nuera|Haastattelu|6:57|Viedään bäkkii|h
+lsD2djCxjYE|2001|2001-10:syksy 2001|L|Nuera|Up Steps|3:12|Viedään bäkkii|h
+km99l8OZqZ8|2001|2001-10:syksy 2001|L|Mikrofonistit; Supersankari & Idän Ihme; Lazy I|Open mic|6:10|Viedään bäkkii|h
+rUy2FxnqT2Y|2001|2001-10|LHI|Ultra Bra|Intimate & Interactive: Heikko valo, Itket ja kuuntelet, Minä suojelen sinua kaikelta ja muita|39:11|Petri Siromaa
+QclsYXd7PMM|2001|2001-12-21|K|Jyrki|Viimeinen lähetys kokonaan|1:33:05|Jaakko Nieminen
+AmESSjTsir0|2001||H|HIM|Haastattelu|5:52|patkajape
+EOgq5iWdRAI|2001||H|Apulanta; Weezer|Apulanta tapaa Weezerin|5:58|patkajape|u
+GiDs7TwIi0M|2001||H|The Hives|Haastattelu|5:27|patkajape|u
+5kL4sCTue5I|2001||H|Arto Muna ja Millennium|Haastattelu|6:52|patkajape
+rKDQTy5vAiY|2001||J|Tatu ja Eeka|Kaksikko Jyrkissä|2:40|patkajape
+zIK5n7o-qOE|2001||F|Manboy|Manboy-Antin rokkikesä|3:57|patkajape
+dU6c5DDS9VU|2001||F|Festariraportti|Provinssirock 2001|26:21|patkajape
+XI9o_mBSYJw|2001||F|Festariraportti|Ruisrock 2001|12:43|patkajape
+in8p0Z8HfXM|2001||F|Festariraportti|Ankkarock 2001|11:16|patkajape
+mWLcepP3glU|2001||F|Festariraportti|Tuska 2001|8:08|Evil_Kurki|m
+3qwslgQ2Whs|2001||FH|Festariraportti|Ilosaarirock 2001: Peer Günt, Daniel Lioneye, In Flames ja Napalm Death|9:41|Evil_Kurki|um
+AqghZDQNfKw|2001||L|Neljä Ruusua|Nuoli ja sydän, Missä vaan|7:22|Petri Siromaa
+_F_307wynxw|2001||L|Nylon Beat|Sanoja|3:33|Moontopaz
+Rp2p7pLTfiQ|2001||L|The Rasmus|Heartbreaker|3:41|TheSpeed
+h-NjofHRnoA|~2001||L|The Rasmus|Bullet|1:18|Lurarock
+c0Munb8wv20|2001||H|Megadeth|Haastattelussa Dave Mustaine ja Al Pitrelli|21:28|Megadeth _ Review|um
+yiD9RHBmUeM|2001||H|Dio|Haastattelu Helsingin jäähallissa|6:15|Evil_Kurki|um
+C5Vzcqy2b38|2001||HV|W.A.S.P.|Blackie Lawless, videot I Wanna Be Somebody ja Wild Child|13:37|Evil_Kurki|um
+qQyPdeWlzzw|2001||H|W.A.S.P.|Blackie Lawlessin haastattelu, osa 2|9:08|Evil_Kurki|um
+GM8E_XQTlvQ|2001||H|Alice Cooper|Haastattelu Helsingissä|1:04|Evil_Kurki|u
+mKZllZKvfHs|2001||H|blink-182|Punaisella matolla MTV Europe Music Awardseissa|1:19|MikkoSandt|u
+Q6BkUySNoPs|2001||H|Muropaketti|Sampsa Kurri ja Jartza haastattelussa|3:51|Jukka O. Kauppinen
+n4oPhLTMofY|2001||J|Jyrki|Jyrki-animaatio|0:35|Viihdekonserni
+6ahhWtMbZkM|~2001||E|Jyrki Goes Movies|Moulin Rouge|15:38|Viihdekonserni|u
+R1NH6YgJLGU|?||H|Ultra Bra|Kerkko Koskinen ja Anna Tulusto Minna O:n hiillostettavana|3:38|Viihdekonserni
+g6osAWRQQ7o|?||H|HIM|Ville Valo vastaa katsojien puheluihin, haastattelijana Tea Khalifa|9:13|Viihdekonserni
+6q-FULbuxGQ|?||LI|Apulanta|Intimate & Interactive|1:14:22|Janne Haikka
+nERjOznva-o|?||L|Apulanta|Ei yhtään todistajaa|3:08|Matapoliisit26
+Cixo_ZB60lA|?||LI|Nylon Beat|Intimate & Interactive: Rakastuin mä looseriin|3:26|Moontopaz
+TChfgu3vOSM|?||LI|Nylon Beat|Intimate & Interactive: Mies|3:18|Zonjaz
+x0DrUzA6BZg|?||H|Nylon Beat|Jonna ja Erin juttelevat elokuvista|8:24|Moontopaz
+KBhaDSM-hJs|?||LH|Aikakone|Live ja haastattelu|5:34|Olli-Pekka
+LVrsh6UTsh4|?||L|XL5|Kuivaa kyyneleet, näytettiin uudelleen 1999|4:51|Moontopaz
+pTPQ09F7Hmk|?||L|Tiktak|Satuprinsessa|4:45|Matapoliisit3
+wISc6XHTSmQ|?||HV|Tomi Sivenius|Haastattelu ja video Miksi kiirehtisin|7:36|Viihdekonserni
+gudpYOF2nFQ|?||L|Romantic Vision|Build Me a Fire|7:08|Viihdekonserni
+16A-pIp-ZOY|?||L|Rebekah|Get Off My Cloud|4:12|Viihdekonserni|u
+EQYPJgAGv8E|?||L|Brainpool|Sister C'mon|2:48|Viihdekonserni|u
+DDSjUE0sNYA|?||L|Kyyria|Love Joy|3:49|Jarkko Lunnas Clips|m
+LAEhUAXHPNc|?||H|Impaled Nazarene|Haastattelussa Mika Luttinen ja Jarno Anttila|3:55|Evil_Kurki|m
+QQhKSL8uyCg|?||H|Terry Bozzio|Haastattelu Helsingissä|4:11|Jarkko Lunnas Clips|u
+ZgvmG8uY5Ys|?||H|Mike Portnoy|Haastattelu rumpuklinikalla Helsingissä|3:36|Jarkko Lunnas Clips|um
+biWICYWmVcg|?||J|Jussi Heikelä|Haastaa David Copperfieldin ja Iiro Seppäsen|1:54|Viihdekonserni|u
+ED438QPMyyI|?||J|Jussi Heikelä|Lohduttaa Ultra Bran keikalle halajavia|0:34|Viihdekonserni
+fyaQOPuYCgc|?||J|Jussi Heikelä|Esittelee Killer-yhtyeen|0:41|Viihdekonserni
+r4ZsttFhyvI|?||J|Minna O|Lukee palautefaksin|0:54|Moontopaz
+u-YrFsVQCWU|?||J|Micaela Metso|Fact File|0:21|Viihdekonserni
+nizj3_kfmzQ|?||J|Ville Toivonen|Viihdemaailman uutiset|2:00|Viihdekonserni
+raDnlCvDDiQ|?||J|Jyrki|Katsojien palautteet ja MP3-piratismi|2:22|Viihdekonserni
+ABZTwNSbPSY|?||J|Molli-Olli|Viikonlopun nettivinkki|0:39|Viihdekonserni
+jHOXUGRWSdg|?||J|Phil Collins|Terveiset Jyrkille|0:17|Viihdekonserni|u
+C-Pl83AWCPo|?||J|Kirk Hammett|Terveiset Jyrkille|0:13|Viihdekonserni|u
+YWrX0IujdEY|?||J|Hollywood|Tähdet opettelevat sanomaan Jyrki|0:26|Viihdekonserni|u
+zk_9cMn4Bu4|?||M|Jyrki-klubi|Liity klubiin 15 markalla ja voita Nintendo|0:37|Viihdekonserni
+gXuYzzA4F8c|?||M|Jyrki|Kännykkäslangisanakirjan mainos|0:36|mihq343
+puTo_3cTmNY|?||M|Mainoskatko|Jyrkin mainoskatko 2|2:41|Vanhoja-mainoskatkoja
+sGyaFgROyrA|?||M|Mainoskatko|Jyrkin mainoskatko 3|1:14|Vanhoja-mainoskatkoja
+LKJ357SUJHM|?||M|Mainoskatko|Jyrkin mainoskatko 5|1:49|Vanhoja-mainoskatkoja
+`;
+
+/* Musiikkivideot, joiden esitys Jyrkissä on todennettavissa: vuosi | artisti | biisi | klipin tunnus tai lähde */
+const VIDEOS=`
+1995|Veikko Lavi|Löysin rantein|a1qsgiuNCQk
+1995|Apulanta|Hei, hei mitä kuuluu|
+1998|Motörhead|Sacrifice|aCLRwHLCQM8
+1998|Stratovarius|The Kiss of Judas|OglyulIr1jU
+1998|Sentenced|Noose|5H1lpns6-l4
+1999|Children of Bodom|Downfall|eOQVu48MGcI
+1999|Children of Bodom|Silent Night, Bodom Night|UMu8ag8q8NQ
+1999|Hybrid Children|Gangrene Lane|g42w4nmEaRU
+1999|Sentenced|The Suicider|3r3kyLOuxWo
+1999|Dimmu Borgir|Mourning Palace|6r87a9Gvf8A
+~1999|Placebo|Pure Morning|82XO9YlQlWc
+~1999|Rammstein|Du Hast|82XO9YlQlWc
+2000|Children of Bodom|Everytime I Die|VAaUSJrvyIs
+2000|Nightwish|The Kinslayer|LmdgklNPTxM
+2000|Afterworld|Promises|wXWNlk5v1e8
+2000|Gandalf|Morning Sun|hzaZeuNG3mM
+2000|Sinergy|Midnight Madness|98v-n8HfL0c
+2000|Apulanta|Amerika|AlgOV5WDREQ
+~2000|Brainstorm|Under My Wing|3xUx5v-AzDU
+2001|Flegmaatikot|Hallitse ja hajoita|4T0MfpwNotI
+2001|W.A.S.P.|I Wanna Be Somebody|C5Vzcqy2b38
+2001|W.A.S.P.|Wild Child|C5Vzcqy2b38
+~1996|Kenny Miller|If I Had Words|RC5nHRdm6Nc
+?|Tomi Sivenius|Miksi kiirehtisin|wISc6XHTSmQ`;
+
+/* Jyrki Lost Tapes -DVD:t */
+const DVD=[
+{n:"Vol 1",k:"syksy 1995 – kevät 1996",y:[1995,1996],l:`Waltari|Feel;Suburban Tribe|Purity;Kevyt Jee|Tämmöttiis biisi;CMX|Kirosäkeet;Hausmylly|Ikävä lokakuu;Juustopäät|Et mua saa;Egotrippi|Tylsää;Neon 2|Hattu täynnä tähtiä;Movetron|Rakkauden tähti;Yö|Sua muistoistani pois en saa;Don Huonot|Sininen yö;Absoluuttinen Nollapiste|Saatteeksi;Karkkiautomaatti|Niin oot kaveria!;Ultra Bra|Ken Saro-Wiwa on kuollut;Aikakone|Matkustanut oon;Suurlähettiläät|Elokuun 11.;XL5|Kaunis peto;Andy McCoy|Wild Horses;Klamydia|Narkkarirakkautta;Soup De Loop|Love the Way;The 69 Eyes|Run Rabbit Run;J. Karjalainen|Mä voin;Pelle Miljoona & Rockers|Suuret ikäluokat;Lemonator|Playing with Dinosaur;Supperheads|Bunny;Ismo Alanko|Elämä on hauras;Apocalyptica|Enter Sandman`,
+h:"CMX, Egotrippi, Yö, Absoluuttinen Nollapiste, Karkkiautomaatti, Andy McCoy, The 69 Eyes, J. Karjalainen, YUP, Ismo Alanko ja Apocalyptica"},
+{n:"Vol 2",k:"syksy 1996 – kevät 1997",y:[1996,1997],l:`The Rasmus|Kola;Ultra Bra|Nainen joka elää vapaaherran elämää;Aki Sirkesalo|Seksuaalista häirintää;Ismo Alanko|Hetki hautausmaalla;Apulanta|Anna mulle piiskaa;Tommi Liimatta|Ymmärrettiin, ettei kukaan istu omalla paikallaan tänään;Amorphis|My Kantele;Lemonator|Superb;7. Taivas|Maailma kuulee;Supperheads|Candidate;Juustopäät|Voit sä lopettaa;CMX|Vallat ja väet;CMX|Discoinferno;Frogley|Katujen kuningatar;Aikakone|Neiti Groove;Zen Café|Sella;HIM|Wicked Game;Egotrippi|Unihiekkaa;Kauko Röyhkä|Kanerva;Pekka ja Susi|Tähtilaulu;Kyyria|P.O.E.;Zen Café|Lauantai;Suburban Tribe|First Spring Day;Aknestik|Kesällä ei mennä nukkumaan;Waltari|Far Away;Waltari|Atmosfear;Lemonator|Over Now;XL5|Jäätä ja tulta;Apulanta|Dig Up Her Bones;Apulanta|Mato;Popeda|Kersantti Karoliina;Aki Sirkesalo|Pelkkää kuvitelmaa;The Rasmus|Funky Jam`,
+h:"The Rasmus, Teja Kotilainen, Aki Sirkesalo, Apulanta, Tommi Liimatta, Amorphis, Lemonator, Supperheads, HIM, CMX, Zen Café, Egotrippi, Pekka ja Susi, Kyyria ja Kotiteollisuus"},
+{n:"Vol 3",k:"syksy 1997 – kevät 1998",y:[1997,1998],l:`Apulanta|Paha paha asia;Popeda|Tahdotko mut tosiaan;Pelle Miljoona|Tahdon rakastella sinua;The Rasmus|Ice;Juustopäät|Joki;Don Huonot|Riidankylväjä;Don Huonot|Seireeni;Aavikko|Panama;The Rasmus|Sophia;Yö|Likaiset legendat;Yö|Särkynyt enkeli;HIM|For You;HIM|Your Sweet 666;The Crash|Fidelity;CMX|Aura;Apulanta|Lupasit mulle;Pronssinen Pokaali|Puhalla lujempaa;The Krispies|Smile;Tarot|Crawlspace;Hybrid Children|No Apologize;YUP|Tuuliajolla;Aknestik|Suomirokkia;Absoluuttinen Nollapiste|Silti;Innpeach|Something Must Give;Suburban Tribe|Life on Mars;Apocalyptica|Nothing Else Matters;Egotrippi|Pois minusta paha henki;Egotrippi|Ulkopuolella;Jonna Tervomaa|Suljettu sydän;22-Pistepirkko|Sad Lake City;22-Pistepirkko|Beautiful Morning;Pool|Ki;Ismo Alanko|Rakkaus on ruma sana;Ismo Alanko|Pulu;J. Karjalainen|Laura Häkkisen silmät;Zen Café|Idiootti;Zen Café|Jättiläinen;J. Karjalainen|Sekaisin;Apulanta|Mitä kuuluu;Don Huonot|Mustat linnut`,
+h:"HIM, CMX, The Crash, Don Huonot, Apulanta, Absoluuttinen Nollapiste, Children of Bodom, YUP, Suburban Tribe, Apocalyptica, Egotrippi, Jonna Tervomaa, 22-Pistepirkko, Kotiteollisuus, Nightwish ja Zen Café"}];
+
+const TAPES=[
+[1995,"Jyrki -95 EKA LÄHETYS!","#ff4b3e","Ensimmäinen lähetys tuli 1. syyskuuta 1995 Helsingin Lasipalatsista, ja ohjelman ensimmäiset sanat sanoi Katja Ståhl. Muut ensimmäiset juontajat olivat Mikko Silvennoinen, Minna O ja Sami Juola. Ensimmäinen musiikkivideo oli Veikko Lavin Löysin rantein. Green Dayta oli haastateltu jo edellisenä päivänä."],
+[1996,"Jyrki 96 HIM + Bon Jovi","#1fa7ff","HIM esitteli itsensä katsojille marraskuussa ja soitti Wicked Gamen studiossa 10. joulukuuta. Vieraina nähtiin myös Bon Jovi, Iggy Pop, Metallican Lars Ulrich ja Type O Negative. Kesällä lähetettiin Vaasan Rantarockista."],
+[1997,"Jyrki 97 ÄLÄ POISTA!","#ffb000","Ohjelma muutti Lasipalatsin remontin ajaksi Kalevankadulle. Jyrki Video Awards jaettiin ensimmäisen kerran 4. huhtikuuta Vanhalla ylioppilastalolla. Waltari ja Yö soittivat omat Intimate & Interactive -erikoislähetyksensä."],
+[1998,"Jyrki 98 Björk, Run-DMC","#19b26b","Intimate & Interactive -vuorossa olivat J. Karjalainen toukokuussa ja Stratovarius lokakuussa. Nightwish kävi haastattelussa 20. toukokuuta. Depeche Mode sai maaliskuussa kaksiosaisen Jyrki Spotlightin."],
+[1999,"Jyrki -99 Join Me livenä","#c04dff","HIM soitti studiossa Join Men. Ultra Bra oli vieraana lähes kaksi tuntia ja soitti 13 biisiä. Raskaan rockin nimistä haastateltiin KISS, Iron Maiden, Metallica, Megadeth ja Manowar. Arkiston harvoja lähes kokonaisia lähetyksiä on 20. elokuuta."],
+[2000,"Jyrki 2000 Sandstorm!!","#ff6fae","Jyrki näkyi nyt myös TVTV!-kanavalla. Darude soitti Sandstormin ja Apulanta biisin Mitä kuuluu Jyrki Video Awardseissa 1. syyskuuta. Raporttia tehtiin myös Assembly-tapahtumasta."],
+[2001,"Jyrki 01 VIKA LÄHETYS","#ff4b3e","Kotimaisella hiphopilla oli omat teemapäivänsä 5. helmikuuta, 29. maaliskuuta ja syksyllä. HIM palasi studioon 10. elokuuta ja Ultra Bra soitti oman erikoislähetyksensä lokakuussa. Viimeinen lähetys nähtiin 21. joulukuuta 2001."],
+["?","??? ei päiväystä","#9a9aa8","Näistä klipeistä ei löytynyt lähetysvuotta. Mukana on Apulannan yli tunnin Intimate & Interactive, Ville Valo vastaamassa katsojien puheluihin ja kolme alkuperäistä mainoskatkoa."],
+["kaikki","Koko laatikollinen","#fff","Kaikki nauhat peräkkäin. Alla näkyy, ketkä esiintyvät arkistossa useimmin. Se kertoo myös siitä, kenen fanit ovat säästäneet nauhansa."]];
+
+/* Klippi, josta kukin nauha alkaa */
+const START={1995:"a1qsgiuNCQk",1996:"Z-_a2mDUJQ0",1997:"fVZ7fOjdV4c",1998:"-5VlQIoU_g8",1999:"SUZq4GhQMJc",2000:"bi6_dLGLC08",2001:"QclsYXd7PMM","?":"g6osAWRQQ7o",kaikki:"a1qsgiuNCQk"};
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const KK="tammi helmi maalis huhti touko kesä heinä elo syys loka marras joulu".split(" ").map(k=>k+"kuu");
+const TY={K:"lähetys",I:"Intimate & Interactive",H:"haastattelu",L:"live",V:"musiikkivideo",P:"gaala",F:"festari",E:"elokuvat",J:"insertti",M:"mainokset"};
+const ja=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" ja "+a.at(-1);
+const secs=t=>t.split(":").reduce((n,x)=>n*60+ +x,0);
+
+const DB=RAW.trim().split("\n").map((r,i)=>{
+  const [id,y,d,k,a,t,len,src,f="",s=""]=r.split("|"),o={i,id,k,t,len,src,f,s:+s||0,art:a.split(";").map(x=>x.trim()),est:y[0]=="~"};
+  const p=y.replace("~","");
+  o.y=p=="?"?["?"]:p.includes("-")?p.split("-").map(x=>1900+ +x):[+p];
+  const [iso,txt]=d.split(":");
+  o.sort=iso||(p=="?"?"9999":o.y[0]+(o.y[1]?"-12-5":"-13"));
+  const m=iso.split("-");
+  o.when=txt||(m.length==3?`${+m[2]}.${+m[1]}.${m[0]}`:m.length==2?`${KK[m[1]-1]} ${m[0]}`:p=="?"?"ei päiväystä":o.y[1]?`kausi ${o.y[0]}–${String(o.y[1]).slice(2)}`:(o.est?"noin ":"")+p);
+  o.name=ja(o.art);o.url=`https://www.youtube.com/watch?v=${id}${o.s?"&t="+o.s:""}`;
+  o.type=[..."KIHLVPFEJM"].filter(x=>k.includes(x)).slice(0,2).map(x=>TY[x]).join(", ");
+  o.hay=[o.name,t,src,o.when,o.type].join(" ").toLowerCase();return o});
+const byId=Object.fromEntries(DB.map(r=>[r.id,r]));
+const VID=VIDEOS.trim().split("\n").map(r=>{const[y,a,s,id]=r.split("|");return{y:y=="?"?"?":+y.replace("~",""),a,s,id}});
+const has=n=>r=>r.art.includes(n),kind=c=>r=>r.k.includes(c),flag=c=>r=>r.f.includes(c);
+const CH=[["Kaikki",()=>1],["Haastattelut",kind("H")],["Livet",r=>/[LI]/.test(r.k)],["Ulkomaan tähdet",flag("u")],["Pitkät nauhat",r=>secs(r.len)>=1500],["Metalli",flag("m")],["Hiphop",flag("h")],["Apulanta",has("Apulanta")],["HIM",has("HIM")],["Nylon Beat",has("Nylon Beat")],["Video Awards",kind("P")],["Festarit",kind("F")],["Juonnot ja insertit",kind("J")],["Mainoskatkot",kind("M")]];
+
+let year=1997,chan=0,q="",list=[],cur=null,shown=40,mode="",P=null,ready=false,on=false,fails=0;const bad=new Set;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+
+/* Kuva */
+$("mull").innerHTML=Array.from({length:11},(_,i)=>`<path d="M${i*64} 166v96"/>`).join("");
+$("figs").innerHTML=`<circle cx="292" cy="206" r="10"/><path d="M278 262v-28q0-14 14-14t14 14v28zM304 226l22-14 3 5-22 16z"/><circle cx="330" cy="210" r="4"/><circle cx="372" cy="204" r="10"/><path d="M356 262v-30q0-14 16-14t16 14v30z"/><circle cx="446" cy="208" r="10"/><path d="M432 262v-26q0-14 14-14t14 14v26z"/><path d="M412 190h30v18h-30zM404 194h8v10h-8z"/><circle cx="118" cy="212" r="9"/><path d="M104 262v-24q0-13 14-13t14 13v24zM128 232l18-22 5 4-17 24z"/>`;
+$("crowd").innerHTML=Array.from({length:19},(_,i)=>{const x=i*36-8+(i*37%13),y=296+(i*53%22),u=i%4==1;return`<circle cx="${x}" cy="${y}" r="13"/><path d="M${x-22} 360v-26q0-20 22-20t22 20v26z"/>${u?`<path d="M${x+9} ${y+26}l10-52h7l-4 54z"/>`:""}`}).join("")+`<path d="M492 330l3-54h7l3 54z"/>`;
+
+/* Nauhat */
+$("tapes").innerHTML=TAPES.map(([y,l,c])=>`<button class="tape" data-y="${y}" style="--c:${c}"><i>${l}</i><span>${y=="kaikki"?DB.length:DB.filter(r=>r.y.includes(y)).length}</span></button>`).join("");
+$("tapes").onclick=e=>{const b=e.target.closest("button");if(b)setYear(b.dataset.y,true)};
+
+function setYear(y,user){year=isNaN(y)?y:+y;q="";$("q").value="";if(!pool().some(CH[chan][1]))chan=0;shown=40;refresh();
+  if(user){const h=year=="?"?"ei-paivaysta":year=="kaikki"?"kaikki":"vuosi-"+year;if(location.hash!="#"+h)location.hash=h;const r=first();on?play(r):pick(r);if(innerWidth<960)$("tv").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
+const first=()=>{const s=byId[START[year]];return!q&&list.includes(s)?s:list[0]};
+function pool(){const w=q.toLowerCase().split(/\s+/).filter(Boolean);return w.length?DB.filter(r=>w.every(x=>r.hay.includes(x))):year=="kaikki"?DB:DB.filter(r=>r.y.includes(year))}
+const label=()=>year=="?"?"Ei päiväystä":year=="kaikki"?"Koko arkisto":"Jyrki "+year;
+
+function refresh(){
+  const p=pool();const so=r=>r.y[1]&&year>0?year+"-14":r.sort;list=p.filter(CH[chan][1]).sort((a,b)=>so(a)<so(b)?-1:so(a)>so(b)?1:a.i-b.i);
+  document.querySelectorAll(".tape").forEach(b=>b.setAttribute("aria-pressed",!q&&b.dataset.y==year));
+  $("ch").innerHTML=CH.map(([n,f],i)=>{const c=p.filter(f).length;return c||i==chan?`<button data-i="${i}" aria-pressed="${i==chan}">${n}<b>${c}</b></button>`:""}).join("");
+  const m=Math.round(list.reduce((n,r)=>n+secs(r.len),0)/60);
+  $("lt").textContent=q?`Haku: ${q}`:label();
+  $("lc").textContent=`${list.length} ${list.length==1?"klippi":"klippiä"}, yhteensä ${m>=60?Math.floor(m/60)+" h ":""}${m%60} min`;
+  $("qx").hidden=!q;rows();yearInfo();store("jyrki",{year,chan,q})}
+function rows(){
+  $("rows").innerHTML=list.slice(0,shown).map(r=>`<a href="${r.url}" target="_blank" rel="noopener" data-id="${r.id}" aria-current="${r==cur}" class="${bad.has(r.id)?"bad":""}"><strong>${E(r.name)}</strong><em>${E(r.t)}</em><time>${r.len}</time><small><span>${r.when}</span><u>, </u><span>${r.type}</span></small></a>`).join("")||`<p class="none">Ei osumia. Kokeile artistin nimeä tai valitse toinen nauha.</p>`;
+  $("more").hidden=list.length<=shown;$("more").textContent=`Näytä loput ${list.length-shown}`}
+$("more").onclick=()=>{shown=1e4;rows()};
+$("ch").onclick=e=>{const b=e.target.closest("button");if(!b)return;chan=+b.dataset.i;shown=40;const x=$("ch").scrollLeft;refresh();$("ch").scrollLeft=x;if(!on)pick(chan?list[0]:first())};
+$("find").onsubmit=e=>e.preventDefault();
+$("find").onreset=()=>setTimeout(()=>{q="";chan=0;refresh()});
+$("q").oninput=e=>{q=e.target.value.trim();chan=0;shown=40;refresh()};
+function search(n){q=n;$("q").value=n;chan=0;shown=40;refresh();$("lista").scrollIntoView()}
+$("rows").onclick=e=>{const a=e.target.closest("a");if(!a)return;const r=byId[a.dataset.id];if(mode=="embed"&&!bad.has(r.id)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();play(r);$("tv").scrollIntoView({block:"start"})}else pick(r)};
+
+/* Mitä vuonna nähtiin */
+function group(rs){const m=new Map;rs.forEach(r=>r.art.forEach(a=>m.set(a,(m.get(a)||0)+1)));return[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"fi"))}
+const names=g=>`<p class="names">${g.map(([a],i)=>`<span><button data-a="${E(a)}">${E(a)}</button>${i<g.length-1?",":""}</span>`).join(" ")}</p>`;
+const SKIP=["Jyrki","Festariraportti","Mainoskatko","Jyrki Goes Movies"];
+function yearInfo(){
+  const T=TAPES.find(t=>t[0]==year),rs=(year=="kaikki"?DB:DB.filter(r=>r.y.includes(year))).filter(r=>!SKIP.includes(r.name));
+  const H=group(rs.filter(kind("H"))),L=group(rs.filter(r=>/[LI]/.test(r.k))),V=VID.filter(v=>year=="kaikki"||v.y==year),D=DVD.filter(d=>year=="kaikki"||d.y.includes(year));
+  let h=`<h2>${year=="?"?"Nauha ilman päiväystä":year=="kaikki"?"Kaikki vuodet 1995–2001":"Mitä nähtiin vuonna "+year}</h2><p class="lead">${T[3]}</p>`;
+  if(year=="kaikki"){const g=group(rs).slice(0,10);h+=`<div class="bars"><h3>Klippejä arkistossa</h3>${g.map(([a,n])=>`<button data-a="${E(a)}">${E(a)}<span style="--w:${n/g[0][1]*100}%">${n}</span></button>`).join("")}</div>`}
+  h+=`<div class="cols">${H.length?`<div><h3>Haastattelussa</h3>${names(H)}</div>`:""}${L.length?`<div><h3>Soittivat livenä</h3>${names(L)}</div>`:""}<div><h3>Musiikkivideoina</h3>${V.length?`<ul class="songs">${V.map(v=>`<li><b>${E(v.a)}:</b> ${byId[v.id]?`<a href="${byId[v.id].url}" data-id="${v.id}" target="_blank" rel="noopener">${E(v.s)}</a>`:E(v.s)}</li>`).join("")}</ul>`:"<p>Tältä vuodelta ei löytynyt yhtään videota, jonka esitys Jyrkissä olisi todennettavissa.</p>"}</div></div>`;
+  h+=D.map(d=>`<div class="dvd"><h3>Lost Tapes ${d.n}, ${d.k}</h3><p>DVD:llä julkaistut studiolivet. Alleviivatut löytyvät myös klippeinä. Levyllä haastateltavina ${d.h}.</p><ul class="songs">${d.l.split(";").map(x=>{const[a,s]=x.split("|"),c=DB.find(r=>r.art.some(n=>n==a||a.startsWith(n+" "))&&/[LPI]/.test(r.k)&&r.y.some(y=>d.y.includes(y))&&r.t.toLowerCase().includes(s.toLowerCase()));return`<li><b>${E(a)}:</b> ${c?`<a href="${c.url}" data-id="${c.id}" target="_blank" rel="noopener">${E(s)}</a>`:E(s)}</li>`}).join("")}</ul></div>`).join("");
+  $("yr").innerHTML=h}
+$("yr").onclick=e=>{const b=e.target.closest("[data-a]"),a=e.target.closest("[data-id]");if(b)search(b.dataset.a);else if(a){const r=byId[a.dataset.id];if(mode=="embed"){e.preventDefault();play(r);$("tv").scrollIntoView()}else pick(r)}};
+
+/* Televisio */
+function pick(r){if(!r)return;cur=r;
+  $("go").href=$("idle").href=r.url;$("o2").textContent=r.y[0]=="?"?"----":r.y.includes(year)?year:r.y[0];$("o3").innerHTML=`<b>${E(r.name)}</b>${r.type}`;$("idle").setAttribute("aria-label","Toista: "+r.name);
+  $("now").innerHTML=`<strong>${E(r.name)}</strong><span>${E(r.t)}</span><small>${r.when}, ${r.len}. Kanava: <a href="${r.url}" target="_blank" rel="noopener">${E(r.src)}</a></small>`;
+  document.querySelectorAll("#rows a").forEach(a=>a.setAttribute("aria-current",a.dataset.id==r.id))}
+function say(t){$("hint").hidden=!t;$("hint").textContent=t||""}
+function key(t){$("go").textContent=t}
+function play(r){pick(r);if(mode!="embed")return;on=true;$("tv").classList.add("playing");key("Tauko");
+  if(!P)P=new YT.Player("yt",{videoId:r.id,host:"https://www.youtube-nocookie.com",playerVars:{autoplay:1,playsinline:1,rel:0,start:r.s||undefined,origin:location.origin},events:{onReady:e=>{ready=true;if(cur.id!=r.id)P.loadVideoById(cur.id,cur.s);else e.target.playVideo()},onStateChange:e=>{if(e.data==1){fails=0;key("Tauko");say("")}if(e.data==2)key("Jatka");if(e.data==0)step(1)},onError:()=>{bad.add(cur.id);rows();if(++fails<6){say(`${cur.name}: klippiä ei voi näyttää täällä. Siirryttiin seuraavaan.`);step(1)}else say("Klipit eivät nyt toistu tällä sivulla. Avaa ne YouTubessa listasta.")}}});
+  else if(ready)P.loadVideoById(r.id,r.s)}
+function step(d){if(!list.length)return;let i=list.indexOf(cur);for(let n=0;n<list.length;n++){i=(i+d+list.length)%list.length;if(!bad.has(list[i].id))break}on?play(list[i]):pick(list[i])}
+const toggle=e=>{if(mode!="embed")return;e.preventDefault();if(on&&ready){P.getPlayerState()==1?P.pauseVideo():P.playVideo()}else if(cur)play(cur)};
+$("go").onclick=$("idle").onclick=toggle;
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("rnd").onclick=()=>{const l=list.filter(r=>r!=cur&&!bad.has(r.id));if(l.length){const r=l[Math.floor(Math.random()*l.length)];on?play(r):pick(r)}};
+
+function setMode(m){if(mode)return;mode=m;if(m=="link"){key("Katso YouTubessa");say("Tässä näkymässä klipit avautuvat YouTubeen.")}}
+addEventListener("securitypolicyviolation",e=>{if(/youtube/.test(e.blockedURI))setMode("link")});
+window.onYouTubeIframeAPIReady=()=>setMode("embed");
+if(location.protocol=="file:")setMode("link");
+else{const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>setMode("link");document.head.append(s);setTimeout(()=>setMode("link"),9000)}
+
+/* Aloitus */
+function fromHash(){const h=location.hash.slice(1),m=h.match(/^vuosi-(\d{4})$/);const y=m&&TAPES.some(t=>t[0]==m[1])?+m[1]:h=="kaikki"?"kaikki":h=="ei-paivaysta"?"?":null;if(y!==null&&(y!==year||q)){setYear(y);on||pick(first());return true}return y!==null}
+const S=store("jyrki");if(S&&TAPES.some(t=>t[0]===S.year)){year=S.year;chan=CH[S.chan]?S.chan:0;q=S.q||"";$("q").value=q}
+if(!fromHash())refresh();else refresh();
+pick(first()||DB[0]);
+addEventListener("hashchange",fromHash);
+const hrs=Math.floor(DB.reduce((n,r)=>n+secs(r.len),0)/3600),dv=DVD.reduce((n,d)=>n+d.l.split(";").length,0);
+$("cov").textContent=`${DB.length} klippiä (yli ${hrs} tuntia), ${dv} DVD:llä julkaistua studioliveä ja ${VID.length} musiikkivideota`;
+$("chans").textContent="YouTube-kanavat: "+ja([...new Set(DB.map(r=>r.src))].sort((a,b)=>a.localeCompare(b,"fi")));
+addEventListener("claude:export",e=>e.detail.setRows("#rows",DB.map(r=>({Aika:r.when,Artisti:r.name,Sisältö:r.t,Tyyppi:r.type,Kesto:r.len,Kanava:r.src,Linkki:r.url}))));
+}
+</script>
+</body>
+</html>
