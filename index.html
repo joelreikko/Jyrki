@@ -238,7 +238,7 @@ dialog form{margin-top:10px}dialog form button{height:48px;padding:0 22px;border
 /* KLIPIT, yksi rivillä: YouTube-tunnus | vuosi | päivä | tyyppi | artisti(t ; eroteltuna) | sisältö | kesto | YouTube-kanava | merkit | aloituskohta sekunteina
    vuosi: 1996, ~1996 (arvio), 96-97 (kausi) tai ? (ei tiedossa). päivä: 1996-11-22, 1996-07 tai 1996-07:kesä 1996
    tyyppi: H haastattelu, L live, K lähetys, V musiikkivideo, F festari, P gaala, J insertti, M mainos, E elokuvat, I Intimate & Interactive
-   merkit: u ulkomainen, m metalli, h hiphop */
+   merkit: u ulkomainen, m metalli, h hiphop, x lataaja on estänyt toiston muilla sivuilla (tarkista osoitteella ?tarkista) */
 const RAW=String.raw`
 a1qsgiuNCQk|1995|1995-09-01|K|Jyrki|Ensimmäinen lähetys, pätkiä. Mukana Veikko Lavi ja Waltari|2:34|Juha Kartano
 8YSYtcQnHnk|1995|1995-08-31|H|Green Day|Haastattelu päivää ennen ensimmäistä lähetystä, kyselemässä Katja Ståhl ja Pizza Pekkarinen|4:55|Mika O.|u
@@ -247,7 +247,7 @@ DGYPEbfFuRg|1995||L|Hausmylly|Ikävä lokakuu|3:52|betterguns
 0ltsgYBohrY|~1995||H|Black Sabbath|Haastattelu Tony Martinin ajalta|2:01|Jarkko Lunnas Clips|um
 GO-NOw6fwfA|1996||J|Mikko Silvennoinen|Alkujuonto|0:46|Viihdekonserni
 OxBDkEvcexE|1996|1996-02-15|J|Pizza Pekkarinen|Jyrkin uutiset|1:30|Viihdekonserni
-DkkSeMCfAWI|1996|1996-02|H|Take That -fanit|Haastattelu päivä bändin hajoamisen jälkeen|2:09|Patsy Stone
+DkkSeMCfAWI|1996|1996-02|H|Take That -fanit|Haastattelu päivä bändin hajoamisen jälkeen|2:09|Patsy Stone|x
 RC5nHRdm6Nc|~1996||E|Jyrki Goes Movies|Jumanji, Johnny Mnemonic ja Kauas pilvet karkaavat. Haastattelussa Keanu Reeves ja Richard Gere|14:46|Viihdekonserni|u
 bkd_iFEVCVY|1996|1996-06-13|HL|Nylon Beat|Haastattelu ja Rakastuin mä looseriin, kyselemässä Minna O|5:10|MusaCorner
 HN_v8XUpmLQ|1996|1996-07:kesä 1996|KF|Jyrki|Lähetys Vaasan Rantarockista mainoskatkoineen|42:18|MAXELL M180 MEGA POWER TAPE
@@ -316,7 +316,7 @@ uuTylxf5RKc|1997||H|Mascara|Haastattelu kilpailun voittajan kanssa|2:16|Moontopa
 U1Q4S9X_Ogs|1997||L|XL5|Jäätä ja tulta|3:15|Moontopaz
 QkY-b5GrgWE|1997||L|XL5|Tää on mun kotini|3:37|Moontopaz
 A9ZYe9wSTMY|1997||H|Aikakone|Vera ja Maki haastattelussa|2:58|Moontopaz
-fVZ7fOjdV4c|1997||L|HIM|For You, akustisena|4:03|Maltushka
+fVZ7fOjdV4c|1997||L|HIM|For You, akustisena|4:03|Maltushka|x
 ewJO7gIluOE|1997||PL|The Rasmus|Sophia, Jyrki Video Awards|2:41|patkajape
 _28-nXtItII|1997||PL|Apulanta|Paha paha asia, Jyrki Video Awards|2:44|Taneli Kejonen
 Ebeslnwoq_0|1997||L|YUP|Tuuliajolla|3:36|Taneli Kejonen
@@ -630,7 +630,7 @@ KuBycf_UCMU|2001|2001-04-20|LI|YUP|Intimate & Interactive 10: Minä elän vaaral
 F0Q8rxJhYqg|2001|2001-04-20|HI|YUP|Intimate & Interactive 11: haastattelu|5:48|jmk667
 yMGJRun8VoU|2001|2001-04-20|LI|YUP|Intimate & Interactive 12: Meitä odotellaan mullan alla|4:09|jmk667
 gfg_o-oiwwE|2001|2001-05|HV|Manboy|Haastattelu ja videon A Bore ensiesitys|9:07|nasukeiju
-IQzgg1wJrzk|2001|2001-06-01|K|Jyrki|Perjantain jakso lähes kokonaan|1:06:37|Mielenkiintoista
+IQzgg1wJrzk|2001|2001-06-01|K|Jyrki|Perjantain jakso lähes kokonaan|1:06:37|Mielenkiintoista|x
 3hQ4UUOsYoE|2001|2001-06:kesä 2001|H|Manboy|Toinen haastattelu|5:53|nasukeiju
 LX0wVrsyp5E|2001|2001-07-30|HV|Ural 13 Diktators|Love Parade -erikoinen Berliinistä: haastattelu, Westbam, DJ Hell ja video Name of the Game|12:15|Ural 13 Diktators
 32tqfZOZbFY|2001|2001-08-10|KH|HIM|Puolentoista tunnin HIM-erikoinen, osa 1|8:48|UndertheRose
@@ -659,7 +659,7 @@ j36MwTyaDUo|?||L|Michael Monroe|Live, osa 2|8:31|Pete H
 pZRDQ80X7tg|?||L|E-Type|Angels Crying|2:47|Matapoliisit21|u
 P9u9AHUeRnw|?||L|The Rasmus|Julen är här igen|5:41|AIiskola
 p-Kp08NtvR0|?||L|Yö|Joutsenlaulu|5:39|Matapoliisit26
-Vus_w9O_S4g|?||L|CMX|Paha|2:58|dasistuberkuhl
+Vus_w9O_S4g|?||L|CMX|Paha|2:58|dasistuberkuhl|x
 LnMbRgwqRLk|?||L|Tiktak|Minne vaan|4:09|Matapoliisit3
 nbS1AnHkwPM|?||L|Tiktak|Jotain muuta|3:38|Matapoliisit6
 N4GhAMiZ2CM|?||L|Tiktak|Yön valtiaat|4:00|Matapoliisit3
@@ -757,7 +757,7 @@ const TAPES=[
 const KATSELUT="85601 17997 6632 144798 10550 5097 1403 453737 555 4774 31242 1523 567 746 93 845 132580 2419 28265 32655 75444 86446 7908 13226 1713 18996 1421 23726 1174 2318 27911 636 1995 3318 2615 5665 325 444 219 664 542 234 206 292 2300 692 530 2836 337 153 2542 1100 6895 465 90929 82 1034 412 3756 1106 7559 8881 198 1969 6066 807 10022 6135 5027 4420 1769 792 1590 9066 369 20 598805 7944 30043 5401 10161 2521 4423 221 9751 24415 3598 23753 28077 373 13454 1827 271 1451 2263 133198 492 65847 194 92407 44194 2661 5704 28539 10329 137350 12372 2520 2331 15588 1481 79043 5838 48281 1144 683 1169 904 1550 2509 1231 633 502 21565 22634 35408 43396 16492 712 8180 467 11642 2010 2419 1266 6200 41800 24334 22326 9579 6403 2450 5788 2854 276450 113350 447 2423 7186 708 1669 13965 18579 1473 4217 1629 512 348 138 6827 5831 3138 605 9107 75902 647 27449 1408 8294 2518 1892 829 978 1545 387 8313 349 704 1665 701 1295 2196 56 160 775 15947 18578 4832 8354 34518 1035 3951 2976 20259 14580 6133 1975 3444 783 9682 22074 4288 1287 1031 1668 1287 215 335 5330 3198 9529 5466 5164 3211 1641 336 4211 1999 4585 2257 680 17733 457 407 5969 3302 3637 30666 577 7441 1960 469 18985 20111 2349 1075 264 594 661 1030 364 8383 9144 14367 20815 3645 1308 1237 1923 3038 2663 818 615 13631 7695 9445 1428 1575 1920 13496 4822 5701 4274 112 10982 1711 72520 3629 2390 18505 16718 39028 12720 3891 5272 1719 53287 27326 2928 1297 2079 4017 601 30810 18824 7135 6652 34172 572 3786 3027 4156 866 3288 3139 3907 70 4091 10671 250 149 3489 2668 2231 3972 14887 997 152 444 13007 340 871 370 420 5919 20968 2491 9415 2138 1135 2076 1122 579 199 696 1047 391 331 1116 275 295 377 281 627 352 4575 2546 1911 32204 20242 210041 7989 40439 1440 3491 1211 16385 965 988 2921 7948 47284 2914 625 1481 2190 9550 4725 30290 896 1216 11945 33706 9388 1881 9909 943 13549 13814 7358 2429 23394 1044 1541 4087 1075 1147 3699 2402 4248 1086 5805 1038 2368 839 15931 6205 1035 21196 14533 1491 1449 1453 5993 4113 2367 1809 1272 1016 2110 1240 28891 16533 153 5023 820 2347 228 1933 18985 33480 58733 1458 14616 11181 4027 37130 1413 2297 1191 28455 4319 8678 257388 288434 2671 383 544 174 1758 1551 2600 633 2558 393 351 926 1770 738 436 469 165 136 1391 341 893 190 2273 3987 382 336".split(" ").map(Number);
 
 /* Klippi, josta kukin vuosi alkaa */
-const START={1995:"a1qsgiuNCQk",1996:"Z-_a2mDUJQ0",1997:"fVZ7fOjdV4c",1998:"-5VlQIoU_g8",1999:"SUZq4GhQMJc",2000:"bi6_dLGLC08",2001:"QclsYXd7PMM","?":"g6osAWRQQ7o",kaikki:"a1qsgiuNCQk"};
+const START={1995:"a1qsgiuNCQk",1996:"Z-_a2mDUJQ0",1997:"_28-nXtItII",1998:"-5VlQIoU_g8",1999:"SUZq4GhQMJc",2000:"bi6_dLGLC08",2001:"QclsYXd7PMM","?":"g6osAWRQQ7o",kaikki:"a1qsgiuNCQk"};
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const KK="tammi helmi maalis huhti touko kesä heinä elo syys loka marras joulu".split(" ").map(k=>k+"kuu");
 const TY={K:"lähetys",I:"Intimate & Interactive",H:"haastattelu",L:"live",V:"musiikkivideo",P:"gaala",F:"festari",E:"elokuvat",J:"insertti",M:"mainokset"};
@@ -782,7 +782,7 @@ const has=n=>r=>r.art.includes(n),kind=c=>r=>r.k.includes(c),flag=c=>r=>r.f.incl
 const CH=[["Kaikki",()=>1],["Haastattelut",kind("H")],["Livet",r=>/[LI]/.test(r.k)],["Ulkomaan tähdet",flag("u")],["Pitkät",r=>secs(r.len)>=1500],["Metalli",flag("m")],["Hiphop",flag("h")],["Apulanta",has("Apulanta")],["HIM",has("HIM")],["Nylon Beat",has("Nylon Beat")],["Video Awards",kind("P")],["Festarit",kind("F")],["Juonnot",kind("J")],["Mainoskatkot",kind("M")]];
 
 
-let year=1995,chan=0,q="",list=[],cur=null,shown=40,mode="",P=null,ready=false,on=false,odota=false,fails=0,jono=[],ji=0,suosio=false,cued="",hiljaa=false;const bad=new Set,B=document.body;
+let year=1995,chan=0,q="",list=[],cur=null,shown=40,mode="",P=null,ready=false,on=false,odota=false,fails=0,jono=[],ji=0,suosio=false,cued="",hiljaa=false;const bad=new Set(DB.filter(flag("x")).map(r=>r.id)),B=document.body;
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,YS=[1995,1996,1997,1998,1999,2000,2001];
 const yy=y=>y=="?"?"??":String(y).slice(2);
@@ -864,7 +864,7 @@ const SKIP=["Jyrki","Festariraportti","Mainoskatko","Jyrki Goes Movies","Jyrki S
 function yearInfo(){
   const T=TAPES.find(t=>t[0]==year),rs=DB.filter(r=>mukana(r,year)).filter(r=>!SKIP.includes(r.name));
   const H=group(rs.filter(kind("H"))),L=group(rs.filter(r=>/[LI]/.test(r.k))),V=VID.filter(v=>year=="kaikki"||v.y==year),D=DVD.filter(d=>year=="kaikki"||d.y.includes(year));
-  $("vd").hidden=!!q;if(year=="top"){$("vs").textContent="Mistä lista tulee";$("vuosi").innerHTML=`<p>Arkiston 20 katsotuinta klippiä YouTuben laskurin mukaan 22.12.2026. Kaikkia ${DB.length} klippiä on katsottu yhteensä ${luku(DB.reduce((n,r)=>n+r.n,0))} kertaa.</p>`;return}$("vs").textContent=year=="?"?"Tietoa näistä klipeistä":year=="kaikki"?"Mitä vuosina 1995–2001 nähtiin":"Mitä vuonna "+year+" nähtiin";
+  $("vd").hidden=!!q;if(year=="top"){$("vs").textContent="Mistä lista tulee";$("vuosi").innerHTML=`<p>Arkiston 20 katsotuinta klippiä YouTuben laskurin mukaan 22.12.2026. Kaikkia ${DB.length} klippiä on katsottu yhteensä ${luku(DB.reduce((n,r)=>n+r.n,0))} kertaa.</p><p>Listalla on ${TOP.filter(r=>r.f.includes("x")).length} klippiä, joiden toiston lataaja on estänyt muilla sivuilla. Ne avautuvat YouTubeen, ja nauhuri hyppää niiden yli.</p>`;return}$("vs").textContent=year=="?"?"Tietoa näistä klipeistä":year=="kaikki"?"Mitä vuosina 1995–2001 nähtiin":"Mitä vuonna "+year+" nähtiin";
   let h=`<p>${T[3]}</p>`;
   if(year=="kaikki"){const g=group(rs).slice(0,10);h+=`<div class="palkit"><h3>Eniten klippejä</h3>${g.map(([a,n])=>`<button data-a="${E(a)}">${E(a)}<span style="--w:${n/g[0][1]*100}%">${n}</span></button>`).join("")}</div>`}
   h+=(H.length?`<h3>Haastattelussa</h3>${names(H)}`:"")+(L.length?`<h3>Soittivat livenä</h3>${names(L)}`:"")+(V.length?`<h3>Musiikkivideoina</h3><ul class="biisit">${V.map(v=>`<li><b>${E(v.a)}:</b> ${byId[v.id]?`<a href="${byId[v.id].url}" data-id="${v.id}" target="_blank" rel="noopener">${E(v.s)}</a>`:E(v.s)}</li>`).join("")}</ul>`:"");
@@ -928,10 +928,10 @@ function lataaSoitin(){cued=cur.id;P=new YT.Player("yt",{videoId:cur.id,host:"ht
     onReady:()=>{ready=true;if(/tarkista/.test(location.search))return tarkista();if(odota){odota=false;if(on)aja()}},
     onStateChange:e=>{const s=e.data;if(kuittaa)return s==5&&kuittaa(0);if(s==1){fails=0;clearTimeout(vt);say("");if(on){pyori(true);nayta()}else P.pauseVideo()}else if(s==2)pyori(false);else if(s==0&&on)step(1)},
     onAutoplayBlocked:estetty,
-    onError:e=>{if(kuittaa)return kuittaa(e.data);bad.add(cur.id);if(!on)return;rows();if(++fails<6){step(1);say("Edellistä klippiä ei voinut näyttää täällä.")}else{fails=0;kiinni();say("Klipit eivät nyt toistu täällä. Avaa ne YouTubessa Ohjelmat-listasta.")}}}})}
+    onError:e=>{if(kuittaa)return kuittaa(e.data);bad.add(cur.id);if(!on){const n=jono.find(r=>!bad.has(r.id));if(n&&++fails<4){ji=jono.indexOf(n);pick(n);cued=n.id;P.cueVideoById(n.id,n.s)}return}rows();if(++fails<6){step(1);say("Edellistä klippiä ei voinut näyttää täällä.")}else{fails=0;kiinni();say("Klipit eivät nyt toistu täällä. Avaa ne YouTubessa Ohjelmat-listasta.")}}}})}
 /* Ylläpito: osoite ?tarkista käy klipit läpi ja luettelee ne, joita ei voi näyttää muilla sivuilla */
 let kuittaa=null;
-async function tarkista(){const viat=[];let i=0;for(const r of DB){const v=await new Promise(ok=>{let t=setTimeout(()=>ok("aika"),6000);kuittaa=x=>{clearTimeout(t);if(x)ok(x);else t=setTimeout(()=>ok(0),350)};P.cueVideoById(r.id)});if(v)viat.push(r.id+":"+v);say(`Tarkistettu ${++i}/${DB.length}. Ei toistu: ${viat.join(" ")||"ei yhtään"}`)}kuittaa=null;say("Valmis. "+$("vihje").textContent)}
+async function tarkista(){const viat=[];let i=0;kuittaa=()=>{};await new Promise(ok=>setTimeout(ok,2500));for(const r of DB){const v=await new Promise(ok=>{let t=setTimeout(()=>ok("aika"),6000);kuittaa=x=>{clearTimeout(t);if(x)ok(x);else t=setTimeout(()=>ok(0),350)};P.cueVideoById(r.id)});if(v)viat.push(r.id+":"+v);say(`Tarkistettu ${++i}/${DB.length}. Ei toistu: ${viat.join(" ")||"ei yhtään"}`)}kuittaa=null;say("Valmis. "+$("vihje").textContent)}
 function aja(){if(cued==cur.id){cued="";P.playVideo()}else{cued="";P.loadVideoById(cur.id,cur.s)}}
 function play(r){if(!r)return;kansi=$("kasetti").getAnimations().length?1000:650;pick(r);say("");
   if(mode=="link")return vilauta();
