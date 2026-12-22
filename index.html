@@ -79,7 +79,7 @@ h1 i{display:inline-flex;gap:2px;margin-left:-2px}h1 i::before,h1 i::after{conte
 @media(hover:hover){#nappaimet button:hover{filter:brightness(1.07)}}
 #nappaimet button:active,.pyorii #nappaimet #toista,#nappaimet [aria-expanded=true]{translate:0 5px;box-shadow:inset 0 2px 3px #0005,0 1px 0 #6b6c78,0 3px 0 #0c0d11}
 #viesti{padding:20px 4px 0;min-height:23px}#viesti:has(>:not([hidden])){padding-top:24px}
-#vihje{color:var(--sun);font-weight:600;padding:4px 8px 6px;margin-bottom:8px;background:var(--room);border-radius:6px}
+#vihje{overflow-wrap:anywhere;color:var(--sun);font-weight:600;padding:4px 8px 6px;margin-bottom:8px;background:var(--room);border-radius:6px}
 #aani{width:100%;height:50px;border-radius:8px;background:var(--sun);color:#0b0b0b;font-weight:700;font-size:19px;margin-bottom:12px}
 
 @media(max-width:345px){#nappaimet button{font-size:11px}#nappaimet{gap:3px}#kasetti{grid-template-columns:38px minmax(0,1fr) 38px;padding:0 4px;gap:4px}.kela{width:38px;height:38px}}
@@ -925,10 +925,13 @@ function estetty(){if(!on||!ready)return;clearTimeout(vt);
   if(!hiljaa){hiljaa=true;P.mute();P.playVideo();$("aani").hidden=false;vt=setTimeout(()=>jumissa()&&estetty(),2500)}
   else{pyori(false);$("aani").hidden=true;nayta();say("Paina kuvaa, niin nauha lähtee pyörimään.")}}
 function lataaSoitin(){cued=cur.id;P=new YT.Player("yt",{videoId:cur.id,host:"https://www.youtube-nocookie.com",playerVars:{playsinline:1,rel:0,start:cur.s||undefined,origin:location.origin},events:{
-    onReady:()=>{ready=true;if(odota){odota=false;if(on)aja()}},
-    onStateChange:e=>{const s=e.data;if(s==1){fails=0;clearTimeout(vt);say("");if(on){pyori(true);nayta()}else P.pauseVideo()}else if(s==2)pyori(false);else if(s==0&&on)step(1)},
+    onReady:()=>{ready=true;if(/tarkista/.test(location.search))return tarkista();if(odota){odota=false;if(on)aja()}},
+    onStateChange:e=>{const s=e.data;if(kuittaa)return s==5&&kuittaa(0);if(s==1){fails=0;clearTimeout(vt);say("");if(on){pyori(true);nayta()}else P.pauseVideo()}else if(s==2)pyori(false);else if(s==0&&on)step(1)},
     onAutoplayBlocked:estetty,
-    onError:()=>{bad.add(cur.id);if(!on)return;rows();if(++fails<6){step(1);say("Edellistä klippiä ei voinut näyttää täällä.")}else{fails=0;kiinni();say("Klipit eivät nyt toistu täällä. Avaa ne YouTubessa Ohjelmat-listasta.")}}}})}
+    onError:e=>{if(kuittaa)return kuittaa(e.data);bad.add(cur.id);if(!on)return;rows();if(++fails<6){step(1);say("Edellistä klippiä ei voinut näyttää täällä.")}else{fails=0;kiinni();say("Klipit eivät nyt toistu täällä. Avaa ne YouTubessa Ohjelmat-listasta.")}}}})}
+/* Ylläpito: osoite ?tarkista käy klipit läpi ja luettelee ne, joita ei voi näyttää muilla sivuilla */
+let kuittaa=null;
+async function tarkista(){const viat=[];let i=0;for(const r of DB){const v=await new Promise(ok=>{let t=setTimeout(()=>ok("aika"),6000);kuittaa=x=>{clearTimeout(t);if(x)ok(x);else t=setTimeout(()=>ok(0),350)};P.cueVideoById(r.id)});if(v)viat.push(r.id+":"+v);say(`Tarkistettu ${++i}/${DB.length}. Ei toistu: ${viat.join(" ")||"ei yhtään"}`)}kuittaa=null;say("Valmis. "+$("vihje").textContent)}
 function aja(){if(cued==cur.id){cued="";P.playVideo()}else{cued="";P.loadVideoById(cur.id,cur.s)}}
 function play(r){if(!r)return;kansi=$("kasetti").getAnimations().length?1000:650;pick(r);say("");
   if(mode=="link")return vilauta();
